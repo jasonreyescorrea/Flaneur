@@ -11,14 +11,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap">
 <style>
 /* Flâneur: a split page. Left: the name, the five cities as a short index, one line at the foot.
-   Right: one framed box holding a drawn street plan that stitches the five cities into one (img/cities.svg).
+   Right: one framed box, kept empty for now (a photograph goes here later).
    Type: small, tight, uppercase grotesk throughout. The reference uses a Neue Haas / Helvetica Now style face (paid);
    Inter Tight (free, Google Fonts) stands in. */
 :root {
   --paper: #FFFFFF;
   --ink: #111111;
   --muted: #8A8A8A;
-  --box: #F1F0EC;
+  --box: #E6E6E4;
   --pad: clamp(14px, 1.4vw, 20px);
   --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -58,8 +58,7 @@ a { color: inherit; text-decoration: none; }
 .index li:not(.on) .cafe a { text-decoration: none; }
 
 /* right half: the empty image box */
-.frame { margin: 0; background: var(--box); min-height: calc(100dvh - 2 * var(--pad)); position: relative; overflow: hidden; }
-.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame { margin: 0; background: var(--box); min-height: calc(100dvh - 2 * var(--pad)); }
 
 @media (max-width: 760px) {
   .page { grid-template-columns: 1fr; }
@@ -98,7 +97,7 @@ a { color: inherit; text-decoration: none; }
     </footer>
   </section>
 
-  <figure class="frame"><img src="img/cities.svg" alt="A drawn street plan stitching the five cities together: Boston's winding streets, the Manhattan grid and Central Park, Sacramento's square blocks and Capitol Park, the Mexico City centro with Reforma's roundabouts, and San Francisco's two grids meeting at Market Street" width="1000" height="1250"></figure>
+  <figure class="frame" aria-hidden="true"></figure>
 </div>
 
 <script>
