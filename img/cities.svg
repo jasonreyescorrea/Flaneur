@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 180 1080 820" role="img" aria-label="A line drawing of the five cities side by side">
+<defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
+<g fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+<polyline points="62,900 68,330"/>
+<polyline points="138,900 132,330"/>
+<rect x="56" y="322" width="88" height="10"/>
+<polyline points="66,400 134,400"/>
+<polyline points="66,422 134,422"/>
+<polyline points="66,520 134,520"/>
+<polyline points="66,542 134,542"/>
+<polyline points="66,640 134,640"/>
+<polyline points="66,662 134,662"/>
+<path d="M70,334 Q20,735 -40,748"/>
+<polyline points="-30,742.9867 -30,760"/>
+<polyline points="-16,726.3643000000001 -16,760"/>
+<polyline points="-2,698.5675000000001 -2,760"/>
+<polyline points="12,657.73 12,760"/>
+<polyline points="26,602.3968000000001 26,760"/>
+<polyline points="40,533.9491999999999 40,760"/>
+<polyline points="54,452.38719999999995 54,760"/>
+<path d="M130,334 Q180,735 262,748"/>
+<polyline points="150,472.3732 150,760"/>
+<polyline points="164,545.3331999999999 164,760"/>
+<polyline points="178,604.7674999999999 178,760"/>
+<polyline points="192,650.0708 192,760"/>
+<polyline points="206,685.2628 206,760"/>
+<polyline points="220,712.6948 220,760"/>
+<polyline points="234,731.5675 234,760"/>
+<polyline points="248,742.9867 248,760"/>
+<polyline points="-40,760 270,760"/>
+<polyline points="-40,772 270,772"/>
+<polyline points="10,800 90,800"/>
+<polyline points="140,808 230,808"/>
+<polyline points="24,830 100,830"/>
+<polyline points="132,838 216,838"/>
+<polyline points="38,860 110,860"/>
+<polyline points="124,868 202,868"/>
+<polyline points="256,900 291,290 326,900"/>
+<polyline points="271,900 291,290"/>
+<polyline points="274,440 262,440 258,520 279,520"/>
+<polyline points="308,440 320,440 324,520 303,520"/>
+<polyline points="289.9836065573771,360 292.0163934426229,360"/>
+<polyline points="287.91803278688525,396 294.08196721311475,396"/>
+<polyline points="285.8524590163934,432 296.1475409836066,432"/>
+<polyline points="283.78688524590166,468 298.21311475409834,468"/>
+<polyline points="281.72131147540983,504 300.27868852459017,504"/>
+<polyline points="279.655737704918,540 302.344262295082,540"/>
+<polyline points="277.59016393442624,576 304.40983606557376,576"/>
+<polyline points="275.5245901639344,612 306.4754098360656,612"/>
+<polyline points="273.4590163934426,648 308.5409836065574,648"/>
+<polyline points="271.39344262295083,684 310.60655737704917,684"/>
+<polyline points="269.327868852459,720 312.672131147541,720"/>
+<polyline points="267.2622950819672,756 314.7377049180328,756"/>
+<polyline points="265.1967213114754,792 316.8032786885246,792"/>
+<polyline points="263.1311475409836,828 318.8688524590164,828"/>
+<polyline points="261.0655737704918,864 320.9344262295082,864"/>
+<rect x="338" y="770" width="166" height="130"/>
+<polyline points="332,770 510,770"/>
+<polyline points="332,760 510,760 421,725 332,760"/>
+<polyline points="350,782 350,900"/>
+<polyline points="366,782 366,900"/>
+<polyline points="382,782 382,900"/>
+<polyline points="398,782 398,900"/>
+<polyline points="414,782 414,900"/>
+<polyline points="430,782 430,900"/>
+<polyline points="446,782 446,900"/>
+<polyline points="462,782 462,900"/>
+<polyline points="478,782 478,900"/>
+<polyline points="494,782 494,900"/>
+<rect x="380" y="670" width="82" height="55"/>
+<polyline points="388,680 388,725"/>
+<polyline points="400,680 400,725"/>
+<polyline points="412,680 412,725"/>
+<polyline points="424,680 424,725"/>
+<polyline points="436,680 436,725"/>
+<polyline points="448,680 448,725"/>
+<polyline points="460,680 460,725"/>
+<polyline points="372,670 470,670"/>
+<path d="M378,670 C378,600 464,600 464,670"/>
+<rect x="412" y="582" width="18" height="30"/>
+<path d="M410,582 C410,566 432,566 432,582"/>
+<polyline points="421,566 421,548"/>
+<rect x="504" y="820" width="72" height="80"/>
+<rect x="518" y="430" width="44" height="390"/>
+<polyline points="524,470 556,470"/>
+<polyline points="524,496 556,496"/>
+<polyline points="524,522 556,522"/>
+<polyline points="524,548 556,548"/>
+<polyline points="524,574 556,574"/>
+<polyline points="524,600 556,600"/>
+<polyline points="524,626 556,626"/>
+<polyline points="524,652 556,652"/>
+<polyline points="524,678 556,678"/>
+<polyline points="524,704 556,704"/>
+<polyline points="524,730 556,730"/>
+<polyline points="524,756 556,756"/>
+<polyline points="524,782 556,782"/>
+<polyline points="524,808 556,808"/>
+<polyline points="512,430 568,430"/>
+<circle cx="540" cy="460" r="13"/>
+<polyline points="540,460 540,451"/>
+<polyline points="540,460 547,463"/>
+<polyline points="518,430 540,350 562,430"/>
+<polyline points="540,350 540,325"/>
+<rect x="590" y="700" width="110" height="200"/>
+<rect x="606" y="560" width="78" height="140"/>
+<rect x="620" y="430" width="50" height="130"/>
+<rect x="632" y="368" width="26" height="62"/>
+<rect x="639" y="315" width="12" height="53"/>
+<polyline points="645,315 645,232"/>
+<polyline points="612,710 612,900"/>
+<polyline points="624,710 624,900"/>
+<polyline points="636,710 636,900"/>
+<polyline points="648,710 648,900"/>
+<polyline points="660,710 660,900"/>
+<polyline points="672,710 672,900"/>
+<polyline points="626,440 626,560"/>
+<polyline points="636,440 636,560"/>
+<polyline points="646,440 646,560"/>
+<polyline points="656,440 656,560"/>
+<polyline points="666,440 666,560"/>
+<rect x="712" y="480" width="66" height="420"/>
+<polyline points="722,490 722,900"/>
+<polyline points="733,490 733,900"/>
+<polyline points="744,490 744,900"/>
+<polyline points="755,490 755,900"/>
+<polyline points="766,490 766,900"/>
+<path d="M712,480 C712,430 778,430 778,480"/>
+<path d="M720,452 C720,412 770,412 770,452"/>
+<path d="M728,428 C728,396 762,396 762,428"/>
+<path d="M736,406 C736,384 754,384 754,406"/>
+<polyline points="731,476 745,404"/>
+<polyline points="738,476 745,404"/>
+<polyline points="745,476 745,404"/>
+<polyline points="752,476 745,404"/>
+<polyline points="759,476 745,404"/>
+<polyline points="745,396 745,300"/>
+<rect x="798" y="440" width="72" height="460"/>
+<polyline points="798,460 870,460"/>
+<polyline points="798,482 870,482"/>
+<polyline points="798,504 870,504"/>
+<polyline points="798,526 870,526"/>
+<polyline points="798,548 870,548"/>
+<polyline points="798,570 870,570"/>
+<polyline points="798,592 870,592"/>
+<polyline points="798,614 870,614"/>
+<polyline points="798,636 870,636"/>
+<polyline points="798,658 870,658"/>
+<polyline points="798,680 870,680"/>
+<polyline points="798,702 870,702"/>
+<polyline points="798,724 870,724"/>
+<polyline points="798,746 870,746"/>
+<polyline points="798,768 870,768"/>
+<polyline points="798,790 870,790"/>
+<polyline points="798,812 870,812"/>
+<polyline points="798,834 870,834"/>
+<polyline points="798,856 870,856"/>
+<polyline points="798,878 870,878"/>
+<polyline points="834,440 834,900"/>
+<rect x="808" y="404" width="52" height="36"/>
+<rect x="818" y="378" width="32" height="26"/>
+<rect x="826" y="358" width="16" height="20"/>
+<polyline points="834,358 834,268"/>
+<rect x="900" y="836" width="68" height="64"/>
+<rect x="910" y="812" width="48" height="24"/>
+<polyline points="906,812 962,812"/>
+<polyline points="926,812 928,430"/>
+<polyline points="942,812 940,430"/>
+<polyline points="920,430 948,430"/>
+<polyline points="923,424 945,424"/>
+<polyline points="927,480 941,480"/>
+<polyline points="927,526 941,526"/>
+<polyline points="927,572 941,572"/>
+<polyline points="927,618 941,618"/>
+<polyline points="927,664 941,664"/>
+<polyline points="927,710 941,710"/>
+<polyline points="927,756 941,756"/>
+<polyline points="927,802 941,802"/>
+<polyline points="934,424 934,392"/>
+<circle cx="934" cy="386" r="5"/>
+<path d="M934,402 C922,392 912,372 916,350 C922,370 928,384 934,396"/>
+<path d="M934,402 C946,392 956,372 952,350 C946,370 940,384 934,396"/>
+<polyline points="934,398 950,380"/>
+<circle cx="952" cy="377" r="4"/>
+<polyline points="0,900 1000,900"/>
+<polyline points="30,930 300,930"/>
+<polyline points="380,930 620,930"/>
+<polyline points="700,930 980,930"/>
+</g></svg>
