@@ -11,14 +11,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap">
 <style>
 /* Flâneur: a split page. Left: the name, the five cities as a short index, one line at the foot.
-   Right: one framed box, kept empty for now (a photograph goes here later).
+   Right: one framed box holding a figure-ground plan of the five cities with FLANEUR carved out as open ground (img/cities.svg).
    Type: small, tight, uppercase grotesk throughout. The reference uses a Neue Haas / Helvetica Now style face (paid);
    Inter Tight (free, Google Fonts) stands in. */
 :root {
   --paper: #FFFFFF;
   --ink: #111111;
   --muted: #8A8A8A;
-  --box: #E6E6E4;
+  --box: #F1F0EC;
   --pad: clamp(14px, 1.4vw, 20px);
   --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -58,7 +58,8 @@ a { color: inherit; text-decoration: none; }
 .index li:not(.on) .cafe a { text-decoration: none; }
 
 /* right half: the empty image box */
-.frame { margin: 0; background: var(--box); min-height: calc(100dvh - 2 * var(--pad)); }
+.frame { margin: 0; background: var(--box); min-height: calc(100dvh - 2 * var(--pad)); position: relative; overflow: hidden; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 760px) {
   .page { grid-template-columns: 1fr; }
@@ -97,7 +98,7 @@ a { color: inherit; text-decoration: none; }
     </footer>
   </section>
 
-  <figure class="frame" aria-hidden="true"></figure>
+  <figure class="frame"><img src="img/cities.svg" alt="A city plan drawn as black blocks, stitched from the five cities' street patterns, with the word Flaneur spelled out in its open ground" width="1000" height="1250"></figure>
 </div>
 
 <script>
