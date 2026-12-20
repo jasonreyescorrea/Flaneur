@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flâneur</title>
+<title>Flaneur</title>
 <meta name="description" content="Independent coffee shops worth walking to, in Boston, Sacramento, New York, San Francisco and Mexico City.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap">
 <style>
-/* Flâneur: a split page. Left: the name, the five cities as a short index, one line at the foot.
-   Right: one framed box, kept empty for now (a photograph goes here later).
+/* Flaneur: a split page. Left: the name, the five cities as a short index, one line at the foot.
+   Right: one framed box holding a figure-ground plan stitched from the five cities' street patterns (img/cities.svg).
    Type: small, tight, uppercase grotesk throughout. The reference uses a Neue Haas / Helvetica Now style face (paid);
    Inter Tight (free, Google Fonts) stands in. */
 :root {
   --paper: #FFFFFF;
   --ink: #111111;
   --muted: #8A8A8A;
-  --box: #E6E6E4;
+  --box: #FFFFFF;
   --pad: clamp(14px, 1.4vw, 20px);
   --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -58,7 +58,8 @@ a { color: inherit; text-decoration: none; }
 .index li:not(.on) .cafe a { text-decoration: none; }
 
 /* right half: the empty image box */
-.frame { margin: 0; background: var(--box); min-height: calc(100dvh - 2 * var(--pad)); }
+.frame { margin: 0; background: var(--box); min-height: calc(100dvh - 2 * var(--pad)); position: relative; overflow: hidden; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 760px) {
   .page { grid-template-columns: 1fr; }
@@ -79,7 +80,7 @@ a { color: inherit; text-decoration: none; }
 <div class="page">
   <section class="side">
     <header class="top">
-      <h1><a href="#home" aria-label="Flâneur, home">Flâneur</a></h1>
+      <h1><a href="#home" aria-label="Flaneur, home">Flaneur</a></h1>
       <a href="#info" id="info-link">Info</a>
     </header>
 
@@ -97,7 +98,7 @@ a { color: inherit; text-decoration: none; }
     </footer>
   </section>
 
-  <figure class="frame" aria-hidden="true"></figure>
+  <figure class="frame"><img src="img/cities.svg" alt="A city plan in grey blocks, stitched together from the street patterns of the five cities, with a white river along one edge" width="1000" height="1250"></figure>
 </div>
 
 <script>
@@ -116,7 +117,7 @@ const mapsUrl = (c) => "https://www.google.com/maps/search/?api=1&query=" + enco
 function render() {
   const info = location.hash === "#info";
   const current = CITIES.find((c) => c.id === location.hash.slice(1)) || null;
-  document.title = info ? "Info · Flâneur" : current ? `${current.name} · Flâneur` : "Flâneur";
+  document.title = info ? "Info · Flaneur" : current ? `${current.name} · Flaneur` : "Flaneur";
   document.getElementById("about").hidden = !info;
   document.getElementById("cities").hidden = info;
   const link = document.getElementById("info-link");
