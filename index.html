@@ -42,9 +42,9 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5r
 
 .meaning { right: calc(50% - 2 * var(--col) - 30px); bottom: 50%; transform: translateY(50%); }
 
-/* home shows the definition and the story; #cafes and #info each show in its place */
-:is(#cafes, #info):not(:target), main:has(:is(#cafes, #info):target) :is(.meaning, .story) { display: none; }
-body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"] { color: var(--muted); }
+/* home shows the definition and the story; #cafes, #info and #contact each show in its place */
+:is(#cafes, #info, #contact):not(:target), main:has(:is(#cafes, #info, #contact):target) :is(.meaning, .story) { display: none; }
+body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#contact:target) nav [href="#contact"] { color: var(--muted); }
 
 .cafes { list-style: none; }
 .cafes li + li { margin-top: 4px; }
@@ -68,7 +68,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 
 <header>
   <h1><a href="#home">Flaneur</a></h1>
-  <nav aria-label="Main"><a href="#cafes">Cafes</a><a href="#info">Info</a></nav>
+  <nav aria-label="Main"><a href="#cafes">Cafes</a><a href="#info">Info</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
@@ -82,6 +82,12 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 
   <div class="words" id="info">
     <p>A curated guide to local cafes. For me, the best way to become a flaneur has been visiting cafes.</p>
+  </div>
+
+  <!-- PLACEHOLDER: waiting for Jason's contact details. Fill in before this goes live. -->
+  <div class="words" id="contact">
+    <p>Your email here</p>
+    <p>Your Instagram here</p>
   </div>
 
   <ul class="cafes" id="cafes" aria-label="Cafes">
