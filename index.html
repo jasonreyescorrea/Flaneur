@@ -37,9 +37,8 @@ nav a:hover, nav a[aria-current] { color: var(--muted); }
 main { max-width: calc(600px + 2 * var(--pad)); margin: 0 auto; padding: clamp(72px, 17vh, 170px) var(--pad) 140px; }
 main p { text-wrap: pretty; }
 .opening { text-indent: 26%; }
-.draft { color: var(--muted); }
 figure { margin: 72px 0; }
-figure img { display: block; width: 100%; height: auto; clip-path: inset(0 3px 0 0); /* trims a dark line on the photo edge */ }
+figure img { display: block; width: 100%; height: auto; }
 .portrait { width: 46%; aspect-ratio: 4 / 5; margin-inline: auto; background: var(--blank); color: var(--muted); display: grid; place-items: center; }
 
 .cafes { list-style: none; }
@@ -63,9 +62,8 @@ figure img { display: block; width: 100%; height: auto; clip-path: inset(0 3px 0
     <p class="opening">A flaneur is someone who wanders a city with no errand, just to watch it. Coffee is how I do exactly that.</p>
     <!-- Waiting on Jason: a portrait -->
     <figure class="portrait">Your portrait</figure>
-    <!-- Draft copy, waiting on Jason's own words -->
-    <p class="draft">I pick a café and walk to it, slowly. The cup is only the excuse. It gives me somewhere to stop, a seat by the window, and a street to watch.</p>
-    <figure><img src="img/nyc-street.webp" alt="An ivy-covered brick building on a New York street corner" width="694" height="1200"></figure>
+    <p>It started with a love of coffee. But I also feel you can capture the essence of a place from the coffee they serve, and the elements of the café.</p>
+    <figure><img src="img/nyc-arcane.webp" alt="Inside Arcane Estate Coffee in New York: dark wood walls, low lamps and red stools" width="1360" height="1020"></figure>
   </section>
 
   <section id="view-cafes" aria-label="Cafés" hidden>
