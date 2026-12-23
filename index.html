@@ -33,7 +33,7 @@ a { color: inherit; text-decoration: none; transition: color .2s; }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-header { position: fixed; z-index: 1; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 20px; }
+header { position: absolute; z-index: 1; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 20px; }
 nav { display: flex; gap: 15px; font-size: .8125rem; line-height: 1.25; }
 nav a { margin: -12px 0; padding: 12px 0; }
 .me { color: var(--blue); }
@@ -44,18 +44,10 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; }
 
 .upper { left: var(--third); right: auto; top: 40%; bottom: auto; transform: translateY(-50%); }
 
-/* one view shows at a time, home when no other is asked for: the old one fades out, then the new one fades in */
+/* home is just the top bar; each link shows one view: the old one fades out, then the new one fades in */
 .view { position: absolute; inset: 0 0 auto; height: 100vh; height: 100dvh; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
-.view:target, main:not(:has(.view:target)) #home { opacity: 1; visibility: visible; transition: opacity .9s ease .35s, visibility 0s .35s; }
+.view:target { opacity: 1; visibility: visible; transition: opacity .9s ease .35s, visibility 0s .35s; }
 body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#recommend:target) nav [href="#recommend"] { color: var(--muted); }
-
-/* home opens empty; scrolling brings in the definition, then the story (the script at the end sets .one and .two).
-   Without the script both simply show. */
-#home .words { position: fixed; }
-.js main:not(:has(.view:target:not(#home))) { height: 240vh; }
-.js #home .words { opacity: 0; translate: 0 28px; transition: opacity 1.2s ease, translate 1.6s cubic-bezier(.2, .7, .2, 1); }
-.js.one #home .upper, .js.two #home .words:not(.upper) { opacity: 1; translate: none; }
-.js.two #home .words:not(.upper) { transition-delay: .35s; }
 
 .cafe-page h2, .cafe-page .city { font-family: Newsreader, Georgia, serif; font-size: .875rem; }
 .cafe-page p + p { margin-top: 1.1em; }
@@ -71,9 +63,6 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .words { right: 12px; width: 68%; }
   .upper { left: 20px; right: auto; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
@@ -87,7 +76,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 </header>
 
 <main>
-  <section class="view" id="home">
+  <section class="view" id="info">
     <div class="words upper">
       <p>Flaneur, from the French flaner: someone who wanders a city with no errand, just to watch it.</p>
     </div>
@@ -109,12 +98,6 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
     </div>
   </section>
 
-  <section class="view" id="info">
-    <div class="words">
-      <p>A curated guide to local cafes. For me, the best way to become a flaneur has been visiting cafes.</p>
-    </div>
-  </section>
-
   <section class="view" id="recommend">
     <div class="words upper">
       <p>Know a cafe I should walk to?</p>
@@ -124,21 +107,6 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
     </div>
   </section>
 </main>
-
-<script>
-{
-  const root = document.documentElement;
-  const step = () => {
-    const screens = scrollY / innerHeight;
-    root.classList.toggle('one', screens > .25);
-    root.classList.toggle('two', screens > .95);
-  };
-  root.classList.add('js');
-  addEventListener('scroll', step, { passive: true });
-  addEventListener('resize', step);
-  step();
-}
-</script>
 
 </body>
 </html>
