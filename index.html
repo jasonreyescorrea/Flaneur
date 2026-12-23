@@ -101,6 +101,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 @media (max-height: 500px) { .photos img { max-height: 38vh; } }
 .cafe-page h2, .cafe-page .city { font-family: Newsreader, Georgia, serif; font-size: .875rem; }
 .cafe-page p + p { margin-top: 1.1em; }
+.cafe-page .note { left: 20px; right: auto; }
 
 .city { color: var(--muted); }
 
@@ -124,6 +125,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .mind { top: 145vh; right: 7%; width: min(40vw, 20vh); }
   .light { left: 10%; width: min(35vw, 17vh); }
   .cafe-page .upper { top: 84px; left: 20px; }
+  .cafe-page .note { top: 40%; bottom: auto; }
   .cafe-page:target:has(.photos) { height: auto; padding: 176px 20px 20px; }
   .photos { position: static; grid-template-columns: 1fr; gap: 20px; }
   .photos img { max-height: none; }
@@ -194,6 +196,9 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
     <div class="words">
       <p>Drink had: Cicada phin drip.</p>
       <p>A warm Vietnamese cafe with intention in its space.</p>
+    </div>
+    <div class="words note">
+      <p>A new cafe is added every two weeks.</p>
     </div>
   </section>
 
