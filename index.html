@@ -19,6 +19,7 @@
 :root {
   --ink: #202020;
   --muted: #7B7B7B;
+  --blue: #1B6FD0;
   --col: calc((100vw - 260px) / 12);           /* one of twelve columns */
   --third: calc(20px + 2 * (var(--col) + 20px));
   color-scheme: light;
@@ -36,6 +37,7 @@ header { position: absolute; z-index: 1; inset: 0 0 auto 0; display: flex; justi
 nav { display: contents; }                    /* the links join the name in one evenly spaced row */
 nav a { margin: -12px 0; padding: 12px 0; font-size: .8125rem; line-height: 1.25; }
 .by { color: var(--muted); }
+.me { color: var(--blue); }
 nav a:hover, .cafes a:hover { color: var(--muted); }
 
 main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5rem 20px 0 var(--third); }
@@ -71,7 +73,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 <body>
 
 <header>
-  <h1><a href="#home">Flaneur <span class="by">by Jason Reyes Correa</span></a></h1>
+  <h1><a href="#home">Flaneur <span class="by">by <span class="me">Jason Reyes Correa</span></span></a></h1>
   <nav aria-label="Main"><a href="#cafes">Cafes</a><a href="#info">Info</a><a href="#contact">Contact</a></nav>
 </header>
 
