@@ -39,7 +39,6 @@ nav a:hover, .cafes a:hover { color: var(--muted); }
 
 main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5rem 20px 0 var(--third); }
 .words { position: absolute; right: 20px; bottom: 20px; width: calc(4 * var(--col) + 60px); font-family: Satoshi, "Helvetica Neue", Arial, sans-serif; font-size: .96em; line-height: 1.75; text-wrap: pretty; }
-.words p + p { margin-top: 1.75em; }
 
 /* home shows the story; #cafes and #info each show in its place */
 :is(#cafes, #info):not(:target), main:has(:is(#cafes, #info):target) .story { display: none; }
@@ -73,7 +72,6 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 <main>
   <div class="words story">
     <p>Starting as a personal project in November of 2026, Flaneur comes from my enjoyment of coffee.</p>
-    <p>It’s also about being able to connect with a city through it.</p>
   </div>
 
   <div class="words" id="info">
