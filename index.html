@@ -2,73 +2,121 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flaneur</title>
-<meta name="description" content="Independent coffee shops worth walking to, in Boston, Sacramento, New York, San Francisco and Mexico City.">
+<meta name="description" content="A curated guide to local cafes in Boston.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300&display=swap">
 <style>
-/* Flaneur: a split page. Left: the name, the five cities as a short index, one line at the foot.
-   Right: one framed box holding a figure-ground plan stitched from the five cities' street patterns (img/cities.svg).
-   Type: small, tight, uppercase grotesk throughout. The reference uses a Neue Haas / Helvetica Now style face (paid);
-   Inter Tight (free, Google Fonts) stands in. */
+/* Flaneur. Layout after a reference Jason chose (anaelleblin.com): 20px margins, twelve columns with 20px
+   gutters. The definition starts on the third column, a little above the middle, the story in the last four at the foot of the page.
+   Everything scales with the window from a 1440px base; phones stack the same pieces.
+   Satoshi (Fontshare) for the sentences. Newsreader for the name, menu and cafes, standing in for ABC Gaisyr Light (Dinamo), which needs a bought licence
+   before it can go here. */
 :root {
-  --paper: #FFFFFF;
-  --ink: #111111;
-  --muted: #8A8A8A;
-  --box: #FFFFFF;
-  --pad: clamp(14px, 1.4vw, 20px);
-  --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ink: #000000;
+  --muted: #7B7B7B;
+  --blue: #1B6FD0;
+  --col: calc((100vw - 260px) / 12);           /* one of twelve columns */
+  --third: calc(20px + 2 * (var(--col) + 20px));
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-html, body { background: var(--paper); }
-body { margin: 0; color: var(--ink); font-family: var(--font); font-weight: 600; font-size: 11px; line-height: 1.2;
-  letter-spacing: -.01em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+html { font-size: clamp(15px, 1.1111vw, 22px); }
+body { margin: 0; background: #FFFFFF; color: var(--ink); font: 300 .875rem/1.5 Newsreader, Georgia, serif; text-transform: lowercase; -webkit-font-smoothing: antialiased; }
 h1, h2, p, ul { margin: 0; padding: 0; font: inherit; }
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; transition: color .2s; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* the page: two halves, the whole screen */
-.page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100dvh; padding: var(--pad); gap: var(--pad); }
+header { position: absolute; z-index: 1; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 20px; }
+nav { display: flex; gap: 15px; font-size: .8125rem; line-height: 1.25; }
+nav a { margin: -12px 0; padding: 12px 0; }
+.me { color: var(--blue); }
+nav a:hover { color: var(--muted); }
 
-/* left half: name top left, index just below the middle, a line at the foot */
-.side { display: grid; grid-template-rows: auto 1fr auto; min-height: calc(100dvh - 2 * var(--pad)); }
-.top, .foot { display: flex; justify-content: space-between; align-items: baseline; }
-.middle { align-self: start; margin-top: 38vh; }
-.index { list-style: none; }
-.about { max-width: 34em; text-transform: none; font-weight: 500; font-size: 13px; line-height: 1.45; letter-spacing: 0; }
-.about p + p { margin-top: 1em; }
-.about em { font-style: italic; }
-.top a:hover { color: var(--muted); }
-.index li { display: grid; grid-template-columns: 1.6fr 1fr .9fr; gap: 16px; align-items: baseline; padding: 3.5px 0; }
-.index .city { transition: padding-left .3s cubic-bezier(.22, 1, .36, 1), color .2s; }
-.index .cafe, .index .hood { visibility: hidden; }
-.index a:hover { color: var(--muted); }
+main { position: relative; min-height: 100vh; min-height: 100dvh; }
+.words { position: absolute; right: 20px; bottom: 20px; width: calc(4 * var(--col) + 60px); font-family: Satoshi, "Helvetica Neue", Arial, sans-serif; font-size: .96em; line-height: 1.75; text-wrap: pretty; }
 
-/* the city you're on, or the one under the pointer: nudged in, with its café and neighbourhood alongside */
-.index li:hover .city, .index li.on .city { padding-left: 2.8em; }
-.index li:hover .cafe, .index li:hover .hood, .index li.on .cafe, .index li.on .hood { visibility: visible; }
-.index li.on a.city { color: var(--ink); }
-.index .cafe a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-.index li:not(.on) .cafe a { text-decoration: none; }
+.upper { left: var(--third); right: auto; top: 40%; bottom: auto; transform: translateY(-50%); }
 
-/* right half: the empty image box */
-.frame { margin: 0; background: var(--box); min-height: calc(100dvh - 2 * var(--pad)); position: relative; overflow: hidden; }
-.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mask { display: inline-block; white-space: pre; clip-path: inset(-.12em -.1em -.22em); }
+.mask > span { display: inline-block; }
+
+/* home: a white screen with the cut-outs, then two full-width walls; each wall stays put while the next slides over it */
+.home { position: relative; opacity: 1; transition: opacity .9s ease .35s; }
+.screen { position: sticky; top: 0; height: 100vh; height: 100lvh; background: #FFFFFF; }
+.screen img { display: block; }
+.wall { width: 100%; height: 100%; object-fit: cover; }
+.ask { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 20px 7vh; font-family: Newsreader, Georgia, serif; font-size: 5.4vw; line-height: 1.1; letter-spacing: -.02em; text-align: center; text-wrap: balance; }
+/* two screens tall and white: the pieces spread across the width at different heights; it stops at its foot while the newspaper slides over.
+   Each piece sits off the line: its own size, height and side. Heights are in vh, counted from the top of the page */
+.pieces { height: 200vh; top: -100vh; }
+.pieces img { position: absolute; height: auto; }
+.table { top: 17vh; left: 6%; width: min(23vw, 43vh); }
+.mural { top: 24vh; left: 38%; width: min(25vw, 42vh); }
+.cat { top: 13vh; right: 8%; width: min(20vw, 36vh); }
+.mug { top: 72vh; right: 16%; width: min(12vw, 22vh); }
+.camera { top: 111vh; left: 6%; width: min(21vw, 40vh); }
+.light { bottom: 0; left: 40%; width: min(20.5vw, 30vh); }
+.mind { top: 104vh; right: 8%; width: min(21vw, 38vh); }
+.stamp { bottom: 11vh; left: 21%; width: min(13vw, 25vh); }
+main:has(.view:target) .home { position: absolute; inset: 0 0 auto; height: 100vh; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+
+/* home is the top bar and the pieces; each link shows one view: the old one fades out, then the new one fades in */
+.view { position: absolute; inset: 0 0 auto; height: 100vh; height: 100dvh; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+.view:target { opacity: 1; visibility: visible; transition: opacity .9s ease .35s, visibility 0s .35s; }
+body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#recommend:target) nav [href="#recommend"] { color: var(--muted); }
+
+/* cafe page: name and address up in the top row, room for two photos across the middle, words at the foot */
+.cafe-page .upper { top: 20px; left: max(var(--third), 215px); line-height: 1.5; transform: none; }
+.photos { position: absolute; top: 21vh; left: calc(20px + .5 * var(--col)); right: calc(20px + .5 * var(--col)); display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--col) + 20px); }
+.photos img { display: block; width: 100%; aspect-ratio: 3 / 2; max-height: 48vh; object-fit: cover; }
+@media (max-height: 500px) { .photos img { max-height: 38vh; } }
+.cafe-page h2, .cafe-page .city { font-family: Newsreader, Georgia, serif; font-size: .875rem; }
+.cafe-page p + p { margin-top: 1.1em; }
+
+.city { color: var(--muted); }
+
+#info p + p { margin-top: 1.2em; }
 
 @media (max-width: 760px) {
-  .page { grid-template-columns: 1fr; }
-  .side { min-height: 72dvh; }
-  .middle { margin-top: 24vh; }
-  .index li { grid-template-columns: 1.3fr 1fr; row-gap: 2px; padding: 5px 0; }
-  .index .hood { grid-column: 2; }
-  .index li:not(.on) .cafe, .index li:not(.on) .hood { display: none; }
-  .frame { min-height: 0; aspect-ratio: 4 / 5; }
+  body, .cafe-page h2, .cafe-page .city { font-size: 15px; }
+  h1 { position: relative; }
+  .by { position: absolute; top: 100%; left: 0; white-space: nowrap; }
+  nav { font-size: 14px; }
+  .words { right: 12px; width: 68%; }
+  .upper { left: 20px; right: auto; }
+  .ask { font-size: 13vw; }
+  .pieces { height: 205vh; top: -105vh; }
+  .mug { top: 13vh; left: auto; right: 8%; width: min(28vw, 14vh); }
+  .mural { top: 20vh; left: 6%; width: min(50vw, 25vh); }
+  .table { top: 62vh; left: auto; right: 5%; width: min(56vw, 28vh); }
+  .camera { top: 81vh; left: 7%; width: min(48vw, 24vh); }
+  .stamp { top: 94vh; bottom: auto; right: 8%; left: auto; width: min(27vw, 13vh); }
+  .cat { top: 111vh; right: auto; left: 8%; width: min(54vw, 27vh); }
+  .mind { top: 145vh; right: 7%; width: min(40vw, 20vh); }
+  .light { left: 10%; width: min(35vw, 17vh); }
+  .cafe-page .upper { top: 84px; left: 20px; }
+  .cafe-page:target:has(.photos) { height: auto; padding: 176px 20px 20px; }
+  .photos { position: static; grid-template-columns: 1fr; gap: 20px; }
+  .photos img { max-height: none; }
+  .photos ~ .words:not(.upper) { position: static; width: auto; margin: 40px 0 0 28%; }
+}
+@media (min-width: 761px) and (orientation: portrait) {
+  .pieces { height: 205vh; top: -105vh; }
+  .mug { top: 13vh; left: auto; right: 8%; width: min(28vw, 14vh); }
+  .mural { top: 20vh; left: 6%; width: min(50vw, 25vh); }
+  .table { top: 62vh; left: auto; right: 5%; width: min(56vw, 28vh); }
+  .camera { top: 81vh; left: 7%; width: min(48vw, 24vh); }
+  .stamp { top: 94vh; bottom: auto; right: 8%; left: auto; width: min(27vw, 13vh); }
+  .cat { top: 111vh; right: auto; left: 8%; width: min(54vw, 27vh); }
+  .mind { top: 145vh; right: 7%; width: min(40vw, 20vh); }
+  .light { left: 10%; width: min(35vw, 17vh); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -77,64 +125,129 @@ a { color: inherit; text-decoration: none; }
 </head>
 <body>
 
-<div class="page">
-  <section class="side">
-    <header class="top">
-      <h1><a href="#home" aria-label="Flaneur, home">Flaneur</a></h1>
-      <a href="#info" id="info-link">Info</a>
-    </header>
+<header>
+  <h1><a href="#home">Flaneur <span class="by">by <span class="me">Jason Reyes Correa</span></span></a></h1>
+  <nav aria-label="Main"><a href="#cafes">Cafes</a><a href="#info">Info</a><a href="#recommend">Recommend</a></nav>
+</header>
 
-    <div class="middle">
-      <nav aria-label="Cities" id="cities">
-        <ul class="index" id="index"></ul>
-      </nav>
-      <section class="about" id="about" aria-label="About" hidden>
-        <p><em>Flaneur</em>, from the French <em>flaner</em>, to stroll: someone who wanders a city with no errand, just to watch it.</p>
-      </section>
+<main>
+  <!-- photos on Unsplash: mug by Elianna Gill, table scene by Muhammad Thoha Ma'ruf (both cut out), tiles by Maria Lupan. Mural: street art in Polignano a Mare, Italy, cut out of a photo on Unsplash -->
+  <div class="home">
+    <div class="screen pieces">
+      <img class="mug" src="img/mug.webp" width="1100" height="883" alt="A black mug of coffee seen from above">
+      <img class="mural" src="img/mural.webp" width="800" height="1231" alt="A blue painted figure in a hat, seen from behind on a chair, with a handwritten Italian poem over it">
+      <img class="table" src="img/table.webp" width="1400" height="624" alt="A cigarette pack, a lighter, an ashtray with a cigarette, and a glass mug of black coffee">
+      <img class="camera" src="img/camera.webp" width="1251" height="813" alt="A small silver camera with a red subway train on its screen">
+      <img class="cat" src="img/cat.webp" width="1034" height="1200" alt="A black and white cat with a cigarette in its mouth">
+      <img class="mind" src="img/mind.webp" width="900" height="959" alt="A yellow paper cutting that reads: where is your mind?">
+      <img class="light" src="img/light.webp" width="578" height="1700" alt="A traffic light with a street sign for Wander St">
+      <img class="stamp" src="img/stamp.webp" width="760" height="760" alt="A scrap of torn paper with a painted blue cup of coffee">
     </div>
+    <div class="screen"><img class="wall" src="img/newspaper.webp" width="2400" height="1500" loading="lazy" alt="Torn strips of old newspaper printed with the words espresso, cortado, americano, pour over and flaneur"></div>
+    <div class="screen"><img class="wall" src="img/tiles.webp" width="2400" height="1524" loading="lazy" alt="A wall of small handmade yellow tiles"><p class="ask"><span>Where will your next stroll be?</span></p></div>
+  </div>
 
-    <footer class="foot">
-      <p>A local café guide</p>
-    </footer>
+  <section class="view" id="info">
+    <div class="words upper">
+      <p>Flaneur, from the French flaner: someone who wanders a city with no errand, just to watch it.</p>
+    </div>
+    <div class="words">
+      <p>Currently based in Boston, and creating a curated local coffee guide.</p>
+      <p>Starting as a personal project in November of 2026, Flaneur comes from my enjoyment of coffee.</p>
+    </div>
   </section>
 
-  <figure class="frame"><img src="img/cities.svg" alt="Five city plans, drawn in pencil, stack up like tracing sheets and then merge into one" width="1000" height="1250"></figure>
-</div>
+  <section class="view cafe-page" id="cafes">
+    <div class="words upper">
+      <h2>Cicada Coffee Bar</h2>
+      <p class="city">106 Prospect St<br>Cambridge, MA 02139</p>
+    </div>
+    <!-- PHOTOS: put two in img/ as cicada-1.jpg and cicada-2.jpg (landscape works best), then remove this comment's
+         first and last lines.
+    <div class="photos">
+      <img src="img/cicada-1.jpg" alt="">
+      <img src="img/cicada-2.jpg" alt="">
+    </div>
+    -->
+    <div class="words">
+      <p>Drink had: Cicada phin drip.</p>
+      <p>A warm Vietnamese cafe with intention in its space.</p>
+    </div>
+  </section>
+
+  <section class="view" id="recommend">
+    <div class="words upper">
+      <p>Know a cafe I should walk to?</p>
+    </div>
+    <div class="words">
+      <p><a href="mailto:jasonreyescorrea@gmail.com">jasonreyescorrea@gmail.com</a></p>
+    </div>
+  </section>
+</main>
 
 <script>
-// Independent specialty shops rated 4.0+ on Yelp, Nov 2026. One café per city, kept on purpose.
-const CITIES = [
-  { id: "boston", name: "Boston", shop: { name: "Cicada Coffee Bar", hood: "Cambridge" } },
-  { id: "sacramento", name: "Sacramento", shop: { name: "Camellia Coffee", hood: "R Street" } },
-  { id: "nyc", name: "New York", shop: { name: "Arcane Estate Coffee", hood: "West Village" } },
-  { id: "sf", name: "San Francisco", shop: { name: "Golden Goat Coffee", hood: "SoMa" } },
-  { id: "cdmx", name: "Ciudad de México", shop: { name: "El Minutito", hood: "Juárez" } }
-];
+/* Text rises into place behind a mask: titles letter by letter, sentences line by line. Without script, or with reduced motion, the text is simply there. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const mapsUrl = (c) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${c.shop.name} ${c.shop.hood} ${c.name}`);
+  const running = new WeakSet();
+  const rise = async (el, by, delay = 0) => {
+    if (running.has(el)) return;
+    running.add(el);
+    const original = [...el.childNodes].map(n => n.cloneNode(true));
+    const words = [], movers = [];
+    const texts = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) texts.push(walk.currentNode);
+    for (const text of texts) {
+      const parts = document.createDocumentFragment();
+      for (const bit of text.data.split(/(\s+)/)) {
+        if (!bit.trim()) { parts.append(bit); continue; }
+        const mask = document.createElement('span');
+        mask.className = 'mask';
+        for (const piece of by === 'letter' ? bit : [bit]) {
+          const span = document.createElement('span');
+          span.textContent = piece;
+          mask.append(span);
+          movers.push(span);
+        }
+        words.push(mask);
+        parts.append(mask);
+      }
+      text.replaceWith(parts);
+    }
+    if (by === 'line') {
+      const tops = [...new Set(words.map(w => w.offsetTop))].sort((a, b) => a - b);
+      movers.forEach((m, i) => m.step = tops.indexOf(words[i].offsetTop) * 90);
+    } else movers.forEach((m, i) => m.step = i * 28);
+    el.style.visibility = '';
+    await Promise.allSettled(movers.map(m => m.animate(
+      [{ transform: 'translateY(125%)' }, { transform: 'none' }],
+      { duration: 1000, delay: delay + m.step, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' }).finished));
+    el.replaceChildren(...original);               /* leave the plain text behind, free to wrap again */
+    running.delete(el);
+  };
 
-function render() {
-  const info = location.hash === "#info";
-  const current = CITIES.find((c) => c.id === location.hash.slice(1)) || null;
-  document.title = info ? "Info · Flaneur" : current ? `${current.name} · Flaneur` : "Flaneur";
-  document.getElementById("about").hidden = !info;
-  document.getElementById("cities").hidden = info;
-  const link = document.getElementById("info-link");
-  link.textContent = info ? "Close" : "Info";
-  link.setAttribute("href", info ? "#home" : "#info");
-  document.getElementById("index").innerHTML = CITIES.map((c) => {
-    const on = c === current;
-    return `<li${on ? ' class="on"' : ""}>
-      <a class="city" href="#${c.id}"${on ? ' aria-current="page"' : ""}>${esc(c.name)}</a>
-      <span class="cafe"><a href="${mapsUrl(c)}" target="_blank" rel="noopener"${on ? "" : ' tabindex="-1"'}>${esc(c.shop.name)}<span class="sr-only"> (opens Google Maps in a new tab)</span></a></span>
-      <span class="hood">${esc(c.shop.hood)}</span>
-    </li>`;
-  }).join("");
-}
+  const open = () => {
+    const view = location.hash.length > 1 && document.querySelector('.view:target');
+    if (!view) return;
+    view.querySelectorAll('h2').forEach(el => rise(el, 'letter', 350));
+    view.querySelectorAll('p').forEach((el, i) => rise(el, 'line', 420 + i * 120));
+  };
 
-window.addEventListener("hashchange", render);
-render();
+  const name = document.querySelector('h1 a'), ask = document.querySelector('.ask span');
+  name.style.visibility = ask.style.visibility = 'hidden';
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => {
+    rise(name, 'letter');
+    open();
+    addEventListener('hashchange', open);
+    new IntersectionObserver((seen, watcher) => {
+      if (!seen.some(s => s.isIntersecting)) return;
+      watcher.disconnect();
+      rise(ask, 'letter');
+    }, { threshold: .55 }).observe(ask.parentElement);
+  });
+})();
 </script>
+
 </body>
 </html>
