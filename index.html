@@ -17,9 +17,8 @@
   --paper: #FFFFFF;
   --ink: #111111;
   --muted: #757575;
-  --rule: #E2E2E2;
   --pop: #1B6FD0;
-  --pad: clamp(16px, 2vw, 28px);
+  --pad: clamp(22px, 3.4vw, 56px);
   color-scheme: light;
 }
 
@@ -36,29 +35,28 @@ header, main { position: relative; }
 
 header { display: flex; justify-content: space-between; align-items: baseline; padding: calc(var(--pad) - 8px) var(--pad); }
 header a { display: inline-block; padding: 8px 0; }
-nav { display: flex; gap: 24px; }
+nav { display: flex; gap: clamp(26px, 3vw, 44px); }
 nav a { transition: color .2s; }
 nav a:hover, nav a[aria-current] { color: var(--muted); }
 
-main { padding: 0 var(--pad) 72px; }
+main { padding: 0 var(--pad) clamp(120px, 22vh, 220px); }
 main p { text-wrap: pretty; }
 
-/* the guide: a short note at the right, the index across the foot of the first screen */
-#view-cafes { display: flex; flex-direction: column; justify-content: space-between; gap: 88px; min-height: calc(100vh - 150px); min-height: calc(100dvh - 150px); }
-.note { width: min(100%, 31em); margin-top: clamp(56px, 11vh, 120px); margin-left: 50%; text-indent: 5em; }
+/* the guide: a short note at the right, then the index, with white space doing the work of rules */
+.note { width: min(100%, 29em); margin: clamp(96px, 19vh, 200px) 0 clamp(150px, 27vh, 290px) 50%; line-height: 1.65; text-indent: 5em; }
 
-.cafes { list-style: none; border-bottom: 1px solid var(--rule); }
-.cafes a { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--rule); transition: color .25s; }
+.cafes { list-style: none; }
+.cafes a { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; align-items: baseline; padding: clamp(24px, 3.7vh, 38px) 0; transition: color .25s; }
 .cafes .name { font-size: clamp(27px, 3vw, 44px); line-height: 1.15; letter-spacing: -.025em; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .cafes .city { text-align: right; }
 .cafes:hover a:not(:hover) { color: #B4B4B4; }
 .cafes a:hover .name, .cafes a:focus-visible .name { transform: translateX(.9em); }
 
-.statement { max-width: 21em; margin-top: clamp(72px, 17vh, 170px); font-size: clamp(27px, 3vw, 44px); line-height: 1.2; letter-spacing: -.025em; text-indent: 2.6em; }
+.statement { max-width: 21em; margin-top: clamp(110px, 24vh, 240px); font-size: clamp(27px, 3vw, 44px); line-height: 1.32; letter-spacing: -.025em; text-indent: 2.6em; }
 
 @media (max-width: 760px) {
   .note { margin-left: 0; }
-  .cafes a { grid-template-columns: 1fr auto; gap: 2px 16px; padding: 12px 0 14px; }
+  .cafes a { grid-template-columns: 1fr auto; gap: 10px 16px; padding: 26px 0; }
   .cafes .name { grid-column: 1 / -1; }
   .cafes .hood { color: var(--muted); }
 }
@@ -130,7 +128,7 @@ render();
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const canvas = document.getElementById("stroll"), ctx = canvas.getContext("2d");
   const LIFE = 3800, WALK = 5200;
-  let trail = [], raf = 0, walked = 0, goal = WALK, last = 0, pointer = null, W, H;
+  let trail = [], raf = 0, walked = 0, goal = WALK, last = 0, pointer = null, band, W, H;
 
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 2);
@@ -143,13 +141,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const strip = () => {
     const about = location.hash === "#about";
     const top = document.querySelector(about ? ".statement" : ".note").getBoundingClientRect().bottom;
-    const foot = about ? Math.min(H - 40, top + H * .4) : document.getElementById("cafes-list").getBoundingClientRect().top;
-    return [(top + foot) / 2, Math.max(10, (foot - top) / 2 - 14)];
+    const foot = about ? Math.min(H - 40, top + H * .4) : Math.min(H, document.getElementById("cafes-list").getBoundingClientRect().top);
+    return [(top + foot) / 2, Math.max(10, (foot - top) / 2 - 28)];
   };
 
   // Where the walker is after t ms: across the page and back, in loose loops that never quite repeat.
   const at = (t) => {
-    const k = t / WALK, [mid, room] = strip();
+    const k = t / WALK, [mid, room] = band;
     return [
       W * (.5 - .47 * Math.cos(k * 3.6)) + W * .06 * Math.sin(k * 12),
       mid + room * (.6 * Math.sin(k * 8 + .6) + .4 * Math.sin(k * 17))
@@ -199,9 +197,12 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let y = scrollY;
     addEventListener("scroll", () => { goal = Math.max(goal, walked) + Math.min(60, Math.abs(scrollY - y) * 4); y = scrollY; wake(); }, { passive: true });
   }
-  addEventListener("resize", size);
+  addEventListener("resize", () => { size(); band = strip(); });
+  addEventListener("hashchange", () => { band = strip(); });
   size();
-  wake();
+  band = strip();
+  // set off once the typeface has settled, so the words don't shift under the line
+  document.fonts.ready.then(() => { band = strip(); wake(); });
 }
 </script>
 </body>
