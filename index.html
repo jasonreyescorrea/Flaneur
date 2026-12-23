@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz@6..72&display=swap">
 <style>
 /* Flaneur. Layout after a reference Jason chose (anaelleblin.com): 20px margins, twelve columns with 20px
-   gutters. The words sit in the last four columns, at the foot of the page; the café list starts on the third.
+   gutters. The definition sits in the middle four columns, the story in the last four at the foot of the page; the café list starts on the third.
    Everything scales with the window from a 1440px base; phones stack the same pieces.
    Satoshi (Fontshare) for the sentences. Newsreader for the name, menu and cafés, standing in for ABC Gaisyr Book (Dinamo), which needs a bought licence
    before it can go here. */
@@ -40,8 +40,10 @@ nav a:hover, .cafes a:hover { color: var(--muted); }
 main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5rem 20px 0 var(--third); }
 .words { position: absolute; right: 20px; bottom: 20px; width: calc(4 * var(--col) + 60px); font-family: Satoshi, "Helvetica Neue", Arial, sans-serif; font-size: .96em; line-height: 1.75; text-wrap: pretty; }
 
-/* home shows the story; #cafes and #info each show in its place */
-:is(#cafes, #info):not(:target), main:has(:is(#cafes, #info):target) .story { display: none; }
+.meaning { right: calc(50% - 2 * var(--col) - 30px); bottom: 50%; transform: translateY(50%); }
+
+/* home shows the definition and the story; #cafes and #info each show in its place */
+:is(#cafes, #info):not(:target), main:has(:is(#cafes, #info):target) :is(.meaning, .story) { display: none; }
 body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"] { color: var(--muted); }
 
 .cafes { list-style: none; }
@@ -70,12 +72,16 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 </header>
 
 <main>
+  <div class="words meaning">
+    <p>Flaneur, from the French flaner, to stroll: someone who wanders a city with no errand, just to watch it.</p>
+  </div>
+
   <div class="words story">
     <p>Starting as a personal project in November of 2026, Flaneur comes from my enjoyment of coffee.</p>
   </div>
 
   <div class="words" id="info">
-    <p>Flaneur, from the French flaner, to stroll: someone who wanders a city with no errand, just to watch it.</p>
+    <p>A curated guide to local cafés. For me, the best way to become a flaneur has been visiting cafés.</p>
   </div>
 
   <ul class="cafes" id="cafes" aria-label="Cafés">
