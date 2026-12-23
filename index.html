@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz@6..72&display=swap">
 <style>
 /* Flaneur. Layout after a reference Jason chose (anaelleblin.com): 20px margins, twelve columns with 20px
-   gutters. The definition starts on the third column, a little above the middle, the story in the last four at the foot of the page; the cafe list starts on the third.
+   gutters. The definition starts on the third column, a little above the middle, the story in the last four at the foot of the page.
    Everything scales with the window from a 1440px base; phones stack the same pieces.
    Satoshi (Fontshare) for the sentences. Newsreader for the name, menu and cafes, standing in for ABC Gaisyr Book (Dinamo), which needs a bought licence
    before it can go here. */
@@ -37,7 +37,7 @@ header { position: absolute; z-index: 1; inset: 0 0 auto 0; display: flex; justi
 nav { display: flex; gap: 15px; font-size: .8125rem; line-height: 1.25; }
 nav a { margin: -12px 0; padding: 12px 0; }
 .me { color: var(--blue); }
-nav a:hover, .cafes a:hover { color: var(--muted); }
+nav a:hover { color: var(--muted); }
 
 main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5rem 20px 0 var(--third); }
 .words { position: absolute; right: 20px; bottom: 20px; width: calc(4 * var(--col) + 60px); font-family: Satoshi, "Helvetica Neue", Arial, sans-serif; font-size: .96em; line-height: 1.75; text-wrap: pretty; }
@@ -47,15 +47,12 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5r
 /* one view shows at a time, home when no other is asked for: the old one fades out, then the new one fades in */
 .view { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 .view:target, main:not(:has(.view:target)) #home { opacity: 1; visibility: visible; transition: opacity .9s ease .35s, visibility 0s .35s; }
-body:has(:is(#cafes, .cafe-page):target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#contact:target) nav [href="#contact"] { color: var(--muted); }
+body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#contact:target) nav [href="#contact"] { color: var(--muted); }
 
 .cafe-page h2, .cafe-page .city { font-family: Newsreader, Georgia, serif; font-size: .875rem; }
 .cafe-page p + p { margin-top: 1.1em; }
 .filler { color: var(--muted); }
 
-.cafes { list-style: none; }
-.cafes li + li { margin-top: 4px; }
-.cafes a { display: grid; grid-template-columns: calc(4 * var(--col) + 60px) 1fr; column-gap: 20px; align-items: baseline; }
 .city { color: var(--muted); }
 
 @media (max-width: 760px) {
@@ -66,8 +63,6 @@ body:has(:is(#cafes, .cafe-page):target) nav [href="#cafes"], body:has(#info:tar
   nav { font-size: 14px; }
   .words { right: 12px; width: 68%; }
   .upper { left: 20px; right: auto; }
-  .cafes li + li { margin-top: 10px; }
-  .cafes a { grid-template-columns: 1fr auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -91,14 +86,8 @@ body:has(:is(#cafes, .cafe-page):target) nav [href="#cafes"], body:has(#info:tar
     </div>
   </section>
 
-  <section class="view" id="cafes" aria-label="Cafes">
-    <ul class="cafes">
-      <li><a href="#cicada"><span class="cafe">Cicada Coffee Bar</span> <span class="city">Boston</span></a></li>
-    </ul>
-  </section>
-
   <!-- Every .filler line below is a PLACEHOLDER for Jason's own words. Replace them all before this goes live. -->
-  <section class="view cafe-page" id="cicada">
+  <section class="view cafe-page" id="cafes">
     <div class="words upper">
       <h2>Cicada Coffee Bar</h2>
       <p class="city">106 Prospect St<br>Cambridge, MA 02139</p>
