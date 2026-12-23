@@ -34,9 +34,8 @@ a { color: inherit; text-decoration: none; transition: color .2s; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 header { position: absolute; z-index: 1; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 20px; }
-nav { display: contents; }                    /* the links join the name in one evenly spaced row */
-nav a { margin: -12px 0; padding: 12px 0; font-size: .8125rem; line-height: 1.25; }
-.by { color: var(--muted); }
+nav { display: flex; gap: 15px; font-size: .8125rem; line-height: 1.25; }
+nav a { margin: -12px 0; padding: 12px 0; }
 .me { color: var(--blue); }
 nav a:hover, .cafes a:hover { color: var(--muted); }
 
@@ -59,7 +58,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   body { font-size: 15px; }
   h1 { position: relative; }
   .by { position: absolute; top: 100%; left: 0; white-space: nowrap; }
-  nav a { font-size: 14px; }
+  nav { font-size: 14px; }
   .words { right: 12px; width: 68%; }
   .meaning { left: 20px; right: auto; }
   .cafes li + li { margin-top: 10px; }
