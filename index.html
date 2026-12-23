@@ -9,45 +9,57 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500&family=Inter&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400&display=swap">
 <style>
-/* Flaneur: the name and one line. The cafés are one click away, on the same page (#cafes). Black on white.
+/* Flaneur. Layout after a reference Jason chose (anaelleblin.com): 20px margins, twelve columns with 20px
+   gutters, text starting on the third column with a two-column indent, a tall frame on the last four.
+   Everything scales with the window from a 1440px base; phones stack the same pieces.
    Barlow Semi Condensed in capitals, like a street sign, for the name and the menu; Satoshi (Fontshare) for
-   the line and the cafés; Inter for the small text. */
+   the words; Inter for the cities. */
 :root {
   --ink: #111111;
-  --muted: #757575;
-  --pad: clamp(24px, 3.4vw, 56px);
-  --display: Satoshi, Inter, "Helvetica Neue", Arial, sans-serif;
+  --muted: #7B7B7B;
+  --blank: #F3F3F3;
+  --col: calc((100vw - 260px) / 12);           /* one of twelve columns */
+  --third: calc(20px + 2 * (var(--col) + 20px));
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; padding: var(--pad); display: flex; flex-direction: column; justify-content: space-between; gap: 96px;
-  background: #FFFFFF; color: var(--ink); font: 400 14px/1.5 Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+html { font-size: clamp(14px, 1.1111vw, 22px); }
+body { margin: 0; background: #FFFFFF; color: var(--ink); font: 400 1.125rem/1.5 Satoshi, Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, p, ul { margin: 0; padding: 0; font: inherit; }
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+a { color: inherit; text-decoration: none; transition: color .2s; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-header { display: flex; justify-content: space-between; align-items: baseline;
-  font: 500 clamp(23px, 2vw, 30px)/1 "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; letter-spacing: .015em; text-transform: uppercase; }
-header a { transition: color .2s; }
-header nav a:hover { color: var(--muted); }
-.line { max-width: 13em; font-family: var(--display); font-size: clamp(32px, 3.6vw, 56px); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+header { position: absolute; z-index: 1; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: baseline; padding: 20px;
+  font: 500 1.25rem/1.35 "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; letter-spacing: .015em; text-transform: uppercase; }
+nav { font-size: 1.0625rem; }
+nav a:hover, .cafes a:hover { color: var(--muted); }
 
-/* home shows the line; #cafes shows the cafés in its place */
-#cafes:not(:target), main:has(#cafes:target) .line { display: none; }
+main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5rem 20px 0 var(--third); }
+.line { text-indent: calc(2 * (var(--col) + 20px)); }
+.frame { position: absolute; right: 20px; bottom: 10px; width: calc(4 * var(--col) + 60px); height: calc(100vh - 10px - 12.7rem); height: calc(100dvh - 10px - 12.7rem); background: var(--blank); }
+
+/* home shows the words and the frame; #cafes shows the cafés in their place */
+#cafes:not(:target), main:has(#cafes:target) :is(.line, .frame) { display: none; }
 body:has(#cafes:target) nav a { color: var(--muted); }
 
-.cafes { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
-.cafes a { display: block; transition: color .2s; }
-.cafes a:hover { color: var(--muted); }
-.cafe { display: block; margin-bottom: 6px; font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.3; }
-.city { color: var(--muted); }
+.cafes { list-style: none; }
+.cafes li + li { margin-top: 4px; }
+.cafes a { display: grid; grid-template-columns: calc(4 * var(--col) + 60px) 1fr; column-gap: 20px; align-items: baseline; }
+.city { color: var(--muted); font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-size: 1rem; }
 
-@media (max-width: 900px) {
-  .cafes { grid-template-columns: 1fr; gap: 30px; }
+@media (max-width: 1259px) {
+  .frame { height: calc(100vh - 10px - 16.5rem); height: calc(100dvh - 10px - 16.5rem); }
+}
+@media (max-width: 760px) {
+  main { padding: 10.6rem 12px 12px; }
+  .line { text-indent: 25.8%; }
+  .frame { position: static; width: auto; height: auto; aspect-ratio: 366 / 457; margin-top: 4rem; }
+  .cafes li + li { margin-top: 10px; }
+  .cafes a { grid-template-columns: 1fr auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -62,7 +74,9 @@ body:has(#cafes:target) nav a { color: var(--muted); }
 </header>
 
 <main>
-  <p class="line">A curated guide to local cafés.</p>
+  <p class="line">A curated guide to local cafés, for becoming a flaneur: someone who wanders a city with no errand, just to watch it. For me, the best way to do that has been visiting cafés.</p>
+  <!-- Open: waiting on Jason for what goes in the frame -->
+  <div class="frame" aria-hidden="true"></div>
 
   <ul class="cafes" id="cafes" aria-label="Cafés">
     <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cicada%20Coffee%20Bar%20Cambridge%20Boston" target="_blank" rel="noopener"><span class="cafe">Cicada Coffee Bar</span> <span class="city">Boston</span><span class="sr-only"> (opens Google Maps in a new tab)</span></a></li>
