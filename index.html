@@ -47,7 +47,7 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5r
 /* one view shows at a time, home when no other is asked for: the old one fades out, then the new one fades in */
 .view { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 .view:target, main:not(:has(.view:target)) #home { opacity: 1; visibility: visible; transition: opacity .9s ease .35s, visibility 0s .35s; }
-body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#contact:target) nav [href="#contact"] { color: var(--muted); }
+body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#recommend:target) nav [href="#recommend"] { color: var(--muted); }
 
 .cafe-page h2, .cafe-page .city { font-family: Newsreader, Georgia, serif; font-size: .875rem; }
 .cafe-page p + p { margin-top: 1.1em; }
@@ -73,7 +73,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 
 <header>
   <h1><a href="#home">Flaneur <span class="by">by <span class="me">Jason Reyes Correa</span></span></a></h1>
-  <nav aria-label="Main"><a href="#cafes">Cafes</a><a href="#info">Info</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#cafes">Cafes</a><a href="#info">Info</a><a href="#recommend">Recommend</a></nav>
 </header>
 
 <main>
@@ -105,10 +105,12 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
     </div>
   </section>
 
-  <section class="view" id="contact">
+  <section class="view" id="recommend">
+    <div class="words upper">
+      <p>Know a cafe I should walk to? Tell me.</p>
+    </div>
     <div class="words">
-      <p class="filler">Your email here</p>
-      <p class="filler">Your Instagram here</p>
+      <p class="filler">Your email or Instagram here.</p>
     </div>
   </section>
 </main>
