@@ -44,7 +44,11 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; }
 
 .upper { left: var(--third); right: auto; top: 40%; bottom: auto; transform: translateY(-50%); }
 
-/* home is just the top bar; each link shows one view: the old one fades out, then the new one fades in */
+/* home: the mug alone in the middle, fading away when a link opens a view */
+.mug { position: absolute; top: 50%; left: 50%; width: min(30vw, 58vh); height: auto; transform: translate(-50%, -50%); transition: opacity .9s ease .35s; }
+main:has(.view:target) .mug { opacity: 0; transition: opacity .4s ease; }
+
+/* home is the top bar and the mug; each link shows one view: the old one fades out, then the new one fades in */
 .view { position: absolute; inset: 0 0 auto; height: 100vh; height: 100dvh; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 .view:target { opacity: 1; visibility: visible; transition: opacity .9s ease .35s, visibility 0s .35s; }
 body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#recommend:target) nav [href="#recommend"] { color: var(--muted); }
@@ -67,6 +71,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   nav { font-size: 14px; }
   .words { right: 12px; width: 68%; }
   .upper { left: 20px; right: auto; }
+  .mug { width: 64vw; }
   .cafe-page .upper { top: 84px; left: 20px; }
   .cafe-page:target:has(.photos) { height: auto; padding: 176px 20px 20px; }
   .photos { position: static; grid-template-columns: 1fr; gap: 20px; }
@@ -86,6 +91,9 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 </header>
 
 <main>
+  <!-- photo: Elianna Gill on Unsplash, mug cut out of its background -->
+  <img class="mug" src="img/mug.webp" width="1100" height="883" alt="A black mug of coffee seen from above">
+
   <section class="view" id="info">
     <div class="words upper">
       <p>Flaneur, from the French flaner: someone who wanders a city with no errand, just to watch it.</p>
