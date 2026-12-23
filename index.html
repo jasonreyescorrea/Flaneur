@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz@6..72&display=swap">
 <style>
 /* Flaneur. Layout after a reference Jason chose (anaelleblin.com): 20px margins, twelve columns with 20px
-   gutters. The definition sits in the middle four columns, the story in the last four at the foot of the page; the cafe list starts on the third.
+   gutters. The definition starts on the third column, a little above the middle, the story in the last four at the foot of the page; the cafe list starts on the third.
    Everything scales with the window from a 1440px base; phones stack the same pieces.
    Satoshi (Fontshare) for the sentences. Newsreader for the name, menu and cafes, standing in for ABC Gaisyr Book (Dinamo), which needs a bought licence
    before it can go here. */
@@ -40,7 +40,7 @@ nav a:hover, .cafes a:hover { color: var(--muted); }
 main { position: relative; min-height: 100vh; min-height: 100dvh; padding: 10.5rem 20px 0 var(--third); }
 .words { position: absolute; right: 20px; bottom: 20px; width: calc(4 * var(--col) + 60px); font-family: Satoshi, "Helvetica Neue", Arial, sans-serif; font-size: .96em; line-height: 1.75; text-wrap: pretty; }
 
-.meaning { right: calc(50% - 2 * var(--col) - 30px); bottom: 50%; transform: translateY(50%); }
+.meaning { left: var(--third); right: auto; top: 40%; bottom: auto; transform: translateY(-50%); }
 
 /* home shows the definition and the story; #cafes, #info and #contact each show in its place */
 :is(#cafes, #info, #contact):not(:target), main:has(:is(#cafes, #info, #contact):target) :is(.meaning, .story) { display: none; }
@@ -56,6 +56,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   body { font-size: 15px; }
   nav { font-size: 14px; }
   .words { right: 12px; width: 68%; }
+  .meaning { left: 20px; right: auto; }
   .cafes li + li { margin-top: 10px; }
   .cafes a { grid-template-columns: 1fr auto; }
 }
