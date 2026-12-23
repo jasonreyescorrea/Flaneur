@@ -39,16 +39,16 @@ nav a { margin: -12px 0; padding: 12px 0; }
 .me { color: var(--blue); }
 nav a:hover { color: var(--muted); }
 
-main { position: relative; overflow-x: clip; min-height: 100vh; min-height: 100dvh; }
+main { position: relative; min-height: 100vh; min-height: 100dvh; }
 .words { position: absolute; right: 20px; bottom: 20px; width: calc(4 * var(--col) + 60px); font-family: Satoshi, "Helvetica Neue", Arial, sans-serif; font-size: .96em; line-height: 1.75; text-wrap: pretty; }
 
 .upper { left: var(--third); right: auto; top: 40%; bottom: auto; transform: translateY(-50%); }
 
-/* home: the mug alone in the middle, fading away when a link opens a view */
-.mug, .paper { position: absolute; top: 50%; left: 50%; height: auto; transform: translate(-50%, -50%); transition: opacity .9s ease .35s; }
-.paper { width: min(58vw, 112vh); }
-.mug { width: min(24vw, 46vh); filter: drop-shadow(0 10px 14px rgb(40 30 20 / .35)); }
-main:has(.view:target) :is(.mug, .paper) { opacity: 0; transition: opacity .4s ease; }
+/* home: the mug on the left, the newspaper on the right, fading away when a link opens a view */
+.mug, .newspaper { position: absolute; top: 52%; height: auto; transform: translate(-50%, -50%); transition: opacity .9s ease .35s; }
+.mug { left: 30%; width: min(29vw, 56vh); }
+.newspaper { left: 70%; width: min(27vw, 49vh); }
+main:has(.view:target) :is(.mug, .newspaper) { opacity: 0; transition: opacity .4s ease; }
 
 /* home is the top bar and the mug; each link shows one view: the old one fades out, then the new one fades in */
 .view { position: absolute; inset: 0 0 auto; height: 100vh; height: 100dvh; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
@@ -73,8 +73,8 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   nav { font-size: 14px; }
   .words { right: 12px; width: 68%; }
   .upper { left: 20px; right: auto; }
-  .paper { width: 128vw; }
-  .mug { width: 54vw; }
+  .mug { top: 27%; left: 50%; width: min(58vw, 30vh); }
+  .newspaper { top: 69%; left: 50%; width: min(58vw, 36vh); }
   .cafe-page .upper { top: 84px; left: 20px; }
   .cafe-page:target:has(.photos) { height: auto; padding: 176px 20px 20px; }
   .photos { position: static; grid-template-columns: 1fr; gap: 20px; }
@@ -95,8 +95,8 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 
 <main>
   <!-- photo: Elianna Gill on Unsplash, mug cut out of its background -->
-  <img class="paper" src="img/words.webp" width="1700" height="1140" alt="A torn collage of printed words: espresso, cortado, americano, pour over, flaneur, the long way home">
   <img class="mug" src="img/mug.webp" width="1100" height="883" alt="A black mug of coffee seen from above">
+  <img class="newspaper" src="img/newspaper.webp" width="1200" height="1714" alt="Torn strips of old newspaper printed with the words espresso, cortado, americano, pour over and flaneur">
 
   <section class="view" id="info">
     <div class="words upper">
