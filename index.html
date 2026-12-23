@@ -8,29 +8,34 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">
 <style>
 /* Flaneur: one page that reads sideways, following a coffee from bean to empty cup.
    Seven panels: the note, five cafés (one per step), and the last word. A single cloud of dots (#coffee)
-   stays in view and rearranges itself as you move along. Black on white; the milk is the only colour. */
+   stays in view and rearranges itself as you move along. Black on white; the milk is the only colour.
+   Satoshi (Fontshare) for the name, the cafés and the last line; Inter (Google Fonts) for the small text. */
 :root {
   --paper: #FFFFFF;
   --ink: #111111;
   --muted: #757575;
   --pad: clamp(22px, 3.4vw, 56px);
   --panel: 76vw;
+  --display: Satoshi, Inter, "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; overflow: hidden; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 Marcellus, "Albertus", Optima, Georgia, serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, p { margin: 0; padding: 0; font: inherit; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 header { position: fixed; z-index: 2; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: baseline; padding: calc(var(--pad) - 8px) var(--pad); }
+header h1 { font-family: var(--display); font-weight: 500; font-size: 18px; }
 header a { display: inline-block; padding: 8px 0; transition: color .2s; }
 nav { display: flex; gap: clamp(26px, 3vw, 44px); }
 nav a:hover, nav a[aria-current] { color: var(--muted); }
@@ -48,10 +53,10 @@ main:focus-visible { outline: none; }
 
 .note { width: min(100%, 27em); text-indent: 5em; }
 .step { color: var(--muted); }
-.name { width: fit-content; margin: 10px 0 12px; font-size: clamp(29px, 3.4vw, 50px); line-height: 1.12; letter-spacing: -.01em; }
+.name { font-family: var(--display); font-weight: 500; width: fit-content; margin: 10px 0 12px; font-size: clamp(29px, 3.4vw, 50px); line-height: 1.12; letter-spacing: -.025em; }
 .name a { transition: color .2s; }
 .name a:hover { color: var(--muted); }
-.statement { width: min(100%, 15em); font-size: clamp(23px, 2vw, 30px); line-height: 1.36; text-indent: 2.6em; }
+.statement { font-family: var(--display); width: min(100%, 15em); font-size: clamp(23px, 2vw, 30px); line-height: 1.36; letter-spacing: -.01em; text-indent: 2.6em; }
 
 @media (max-width: 760px) {
   :root { --panel: 86vw; }
