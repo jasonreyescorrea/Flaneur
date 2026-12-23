@@ -83,11 +83,11 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 
 .city { color: var(--muted); }
 
-/* info: Jason's Boston picture with its sky cut away, as wide as the page; the page is the sky, and the words sit in it */
+/* info: Boston at dusk, a still from Jason's video, as wide as the page; its sky fades into the page, and the words sit there */
 #info { --down: max(6.2vw, 100vh - 56.25vw); }
 #info:target { height: calc(var(--down) + 56.25vw); }
 .scene { position: absolute; top: var(--down); left: 0; display: block; width: 100%; height: auto; }
-#info .words { top: calc(var(--down) + 1.4vw); bottom: auto; left: 57vw; right: auto; width: 31vw; }
+#info .words { top: calc(var(--down) - .5vw); bottom: auto; left: var(--third); right: auto; width: 31vw; }
 #info p + p { margin-top: 1.2em; }
 #info:not(:target) { overflow: hidden; }
 @media (min-width: 761px) and (max-width: 1150px) { #info { --down: max(18vw, 100vh - 56.25vw); } #info .words { top: 72px; width: 40vw; } }
@@ -112,7 +112,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .light { left: 10%; width: min(35vw, 17vh); }
   #info:target { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100dvh; }
   #info .words { position: static; width: auto; margin: 112px 60px 28px 20px; }
-  .scene { position: static; height: 96vw; margin-top: auto; object-fit: cover; object-position: 7% 0; }
+  .scene { position: static; height: 96vw; margin-top: auto; object-fit: cover; object-position: 60% 0; }
   .cafe-page .upper { top: 84px; left: 20px; }
   .cafe-page:target:has(.photos) { height: auto; padding: 176px 20px 20px; }
   .photos { position: static; grid-template-columns: 1fr; gap: 20px; }
@@ -162,7 +162,7 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
       <p>Currently based in Boston, and creating a curated local coffee guide.</p>
       <p>Starting as a personal project in November of 2026, Flaneur comes from my enjoyment of coffee.</p>
     </div>
-    <img class="scene" src="img/scene.webp" width="1920" height="1080" alt="The Boston Public Garden: a wide old tree, the pond, the swan boats and the footbridge, with boston handwritten on the grass">
+    <img class="scene" src="img/scene.webp" width="1920" height="1080" alt="Boston at dusk: the skyline lit up against a band of orange sunset, with a street of old houses in front">
   </section>
 
   <!-- Every .filler line below is a PLACEHOLDER for Jason's own words. Replace them all before this goes live. -->
