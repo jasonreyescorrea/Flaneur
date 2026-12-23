@@ -4,67 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flaneur</title>
-<meta name="description" content="A curated guide to local cafés in Boston, Sacramento, New York, San Francisco and Mexico City, for wandering with no errand.">
+<meta name="description" content="A curated guide to local cafés in Boston, Sacramento, New York, San Francisco and Mexico City.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">
 <style>
-/* Flaneur: one page that reads sideways, following a coffee from bean to empty cup.
-   Seven panels: the note, five cafés (one per step), and the last word. A single cloud of dots (#coffee)
-   stays in view and rearranges itself as you move along. Black on white; the milk is the only colour.
-   Satoshi (Fontshare) for the name, the cafés and the last line; Inter (Google Fonts) for the small text. */
+/* Flaneur: the name, one line, five cafés. Black on white.
+   Satoshi (Fontshare) for the name, the line and the cafés; Inter (Google Fonts) for the small text. */
 :root {
-  --paper: #FFFFFF;
   --ink: #111111;
   --muted: #757575;
-  --pad: clamp(22px, 3.4vw, 56px);
-  --panel: 76vw;
+  --pad: clamp(24px, 3.4vw, 56px);
   --display: Satoshi, Inter, "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; overflow: hidden; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-h1, h2, p { margin: 0; padding: 0; font: inherit; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; padding: var(--pad); display: flex; flex-direction: column; justify-content: space-between; gap: 96px;
+  background: #FFFFFF; color: var(--ink); font: 400 14px/1.5 Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, p, ul { margin: 0; padding: 0; font: inherit; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+main { display: contents; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-header { position: fixed; z-index: 2; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: baseline; padding: calc(var(--pad) - 8px) var(--pad); }
-header h1 { font-family: var(--display); font-weight: 500; font-size: 18px; }
-header a { display: inline-block; padding: 8px 0; transition: color .2s; }
-nav { display: flex; gap: clamp(26px, 3vw, 44px); }
-nav a:hover, nav a[aria-current] { color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 500; font-size: 18px; }
+.line { max-width: 13em; font-family: var(--display); font-size: clamp(32px, 3.6vw, 56px); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
 
-#coffee { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cafes { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.cafes a { display: block; transition: color .2s; }
+.cafes a:hover { color: var(--muted); }
+.cafe { display: block; margin-bottom: 6px; font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.3; }
+.city { color: var(--muted); }
 
-/* the strip */
-main { position: relative; display: flex; height: 100vh; height: 100dvh; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior: none; }
-main::-webkit-scrollbar { display: none; }
-main:focus-visible { outline: none; }
-.panel { flex: none; width: var(--panel); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) calc(var(--pad) * 1.6); transition: opacity .5s; }
-.panel:last-child { width: 100vw; }
-.panel:not(.here) { opacity: .22; }
-.panel p { text-wrap: pretty; }
-
-.note { width: min(100%, 27em); text-indent: 5em; }
-.step { color: var(--muted); }
-.name { font-family: var(--display); font-weight: 500; width: fit-content; margin: 10px 0 12px; font-size: clamp(29px, 3.4vw, 50px); line-height: 1.12; letter-spacing: -.025em; }
-.name a { transition: color .2s; }
-.name a:hover { color: var(--muted); }
-.statement { font-family: var(--display); width: min(100%, 15em); font-size: clamp(23px, 2vw, 30px); line-height: 1.36; letter-spacing: -.01em; text-indent: 2.6em; }
-
-@media (max-width: 760px) {
-  :root { --panel: 86vw; }
-  .panel { padding-bottom: 9vh; }
-}
-@media (hover: none) {
-  main { scroll-snap-type: x mandatory; }
-  .panel { scroll-snap-align: start; }
+@media (max-width: 900px) {
+  .cafes { grid-template-columns: 1fr; gap: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -73,248 +49,19 @@ main:focus-visible { outline: none; }
 </head>
 <body>
 
-<canvas id="coffee" aria-hidden="true"></canvas>
+<h1>Flaneur</h1>
 
-<header>
-  <h1><a href="#home">Flaneur</a></h1>
-  <nav aria-label="Main">
-    <a href="#cafes">Cafés</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
+<main>
+  <p class="line">A curated guide to local cafés.</p>
 
-<main id="strip" tabindex="0" aria-label="Flaneur, a page that scrolls sideways">
-  <section class="panel here" id="p-home">
-    <p class="note">A curated guide to local cafés, for becoming a flaneur: someone who wanders a city with no errand, just to watch it. For me, the best way to do that has been visiting cafés.</p>
-  </section>
-  <section class="panel" id="p-about" aria-label="About">
-    <p class="statement">It started with a love of coffee. But I also feel you can capture the essence of a place from the coffee they serve, and the elements of the café.</p>
-  </section>
+  <ul class="cafes" aria-label="Cafés">
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cicada%20Coffee%20Bar%20Cambridge%20Boston" target="_blank" rel="noopener"><span class="cafe">Cicada Coffee Bar</span> <span class="city">Boston</span><span class="sr-only"> (opens Google Maps in a new tab)</span></a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Camellia%20Coffee%20R%20Street%20Sacramento" target="_blank" rel="noopener"><span class="cafe">Camellia Coffee</span> <span class="city">Sacramento</span><span class="sr-only"> (opens Google Maps in a new tab)</span></a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Arcane%20Estate%20Coffee%20West%20Village%20New%20York" target="_blank" rel="noopener"><span class="cafe">Arcane Estate Coffee</span> <span class="city">New York</span><span class="sr-only"> (opens Google Maps in a new tab)</span></a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Golden%20Goat%20Coffee%20SoMa%20San%20Francisco" target="_blank" rel="noopener"><span class="cafe">Golden Goat Coffee</span> <span class="city">San Francisco</span><span class="sr-only"> (opens Google Maps in a new tab)</span></a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=El%20Minutito%20Ju%C3%A1rez%20Ciudad%20de%20M%C3%A9xico" target="_blank" rel="noopener"><span class="cafe">El Minutito</span> <span class="city">Ciudad de México</span><span class="sr-only"> (opens Google Maps in a new tab)</span></a></li>
+  </ul>
 </main>
 
-<script>
-// Independent specialty shops rated 4.0+ on Yelp, Nov 2026. One café per city, kept on purpose,
-// and one step of the coffee per café.
-const CITIES = [
-  { id: "boston", name: "Boston", step: "Beans", shop: { name: "Cicada Coffee Bar", hood: "Cambridge" } },
-  { id: "sacramento", name: "Sacramento", step: "Grind", shop: { name: "Camellia Coffee", hood: "R Street" } },
-  { id: "nyc", name: "New York", step: "Espresso", shop: { name: "Arcane Estate Coffee", hood: "West Village" } },
-  { id: "sf", name: "San Francisco", step: "Milk", shop: { name: "Golden Goat Coffee", hood: "SoMa" } },
-  { id: "cdmx", name: "Ciudad de México", step: "Pour", shop: { name: "El Minutito", hood: "Juárez" } }
-];
-
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const mapsUrl = (c) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${c.shop.name} ${c.shop.hood} ${c.name}`);
-
-document.getElementById("p-about").insertAdjacentHTML("beforebegin", CITIES.map((c) => `<section class="panel" id="p-${c.id}">
-  <p class="step">${esc(c.step)}</p>
-  <h2 class="name"><a href="${mapsUrl(c)}" target="_blank" rel="noopener">${esc(c.shop.name)}<span class="sr-only"> (opens Google Maps in a new tab)</span></a></h2>
-  <p>${esc(c.shop.hood)}, ${esc(c.name)}</p>
-</section>`).join(""));
-
-/* ---------- moving along the strip ---------- */
-
-const strip = document.getElementById("strip");
-const panels = [...strip.children];
-const LAST = panels.length - 1;
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const place = () => strip.scrollLeft / panels[0].offsetWidth;   // 0 at the first panel, 6 at the last
-
-let goal = null, pos = 0, wheelFrom = 0, settle = 0, here = 0;
-
-function go(i, jump) {
-  const x = clamp(i, 0, LAST) * panels[0].offsetWidth;
-  goal = null;
-  if (jump || still) strip.scrollLeft = x;
-  else if (matchMedia("(hover: none)").matches) strip.scrollTo({ left: x, behavior: "smooth" });
-  else { pos = strip.scrollLeft; goal = x; }
-}
-
-const indexOf = (hash) => {
-  if (hash === "#cafes") return 1;
-  const i = panels.findIndex((p) => "#" + p.id.slice(2) === hash);
-  return i < 0 ? 0 : i;
-};
-addEventListener("hashchange", () => go(indexOf(location.hash)));
-for (const a of document.querySelectorAll("header a")) a.addEventListener("click", () => go(indexOf(a.hash)));
-
-// An ordinary up-and-down wheel moves you sideways, then settles on the next panel.
-strip.addEventListener("wheel", (e) => {
-  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { goal = null; return; }
-  e.preventDefault();
-  const w = panels[0].offsetWidth;
-  if (goal === null) pos = goal = strip.scrollLeft;
-  if (!settle) wheelFrom = goal;
-  goal = clamp(goal + e.deltaY * (e.deltaMode ? 30 : 1.3), 0, LAST * w);
-  clearTimeout(settle);
-  settle = setTimeout(() => {
-    settle = 0;
-    if (goal === null) return;
-    const p = goal / w;
-    goal = clamp(goal > wheelFrom ? Math.ceil(p - .12) : Math.floor(p + .12), 0, LAST) * w;
-  }, 180);
-}, { passive: false });
-
-addEventListener("keydown", (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
-  const next = { ArrowRight: here + 1, ArrowDown: here + 1, PageDown: here + 1, ArrowLeft: here - 1, ArrowUp: here - 1, PageUp: here - 1, Home: 0, End: LAST }[e.key];
-  if (next === undefined) return;
-  e.preventDefault();
-  go(next);
-});
-
-// A panel peeking in at the edge brings itself into view when clicked.
-panels.forEach((p, i) => p.addEventListener("click", (e) => { if (i !== here) { e.preventDefault(); go(i); } }));
-
-function mark() {
-  here = Math.round(place());
-  panels.forEach((p, i) => p.classList.toggle("here", i === here));
-  document.querySelectorAll("nav a").forEach((a, i) => {
-    if (i === 0 ? here > 0 && here < LAST : here === LAST) a.setAttribute("aria-current", "true");
-    else a.removeAttribute("aria-current");
-  });
-}
-
-/* ---------- the coffee: one set of dots, seven arrangements ---------- */
-
-const canvas = document.getElementById("coffee"), ctx = canvas.getContext("2d");
-const INK = "#111111", MILK = "#1B6FD0";
-const COUNT = innerWidth < 760 ? 2000 : 3200;
-
-// Seeded, so the drawing is the same on every visit.
-let seed = 7;
-const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-const TAU = Math.PI * 2;
-
-// Dots are [x, y, milk?, flow] in units of the drawing's radius. Flow makes a dot run along a pour.
-const fill = (n, make) => { const out = []; let tries = 0; while (out.length < n && tries++ < n * 60) { const d = make(); if (d) out.push(d); } return out; };
-
-const bean = (n, cx, cy, size, turn) => fill(n, () => {
-  const t = rnd() * TAU, r = Math.sqrt(rnd()), u = r * Math.cos(t), v = r * Math.sin(t);
-  if (Math.abs(u - .2 * Math.sin(v * 2.9)) < .085) return null;      // the crease
-  if (rnd() > .3 + .7 * r ** 2.4) return null;                       // darker toward the edge
-  const x = u * size * .68, y = v * size;
-  return [cx + x * Math.cos(turn) - y * Math.sin(turn), cy + x * Math.sin(turn) + y * Math.cos(turn), 0];
-});
-
-const beans = (n) => {
-  const laid = [[-.62, -.52, .5], [-.08, -.7, -.7], [.5, -.56, .2], [.95, -.2, 1.2], [-.98, .02, -.4], [-.36, -.06, 1.1], [.26, -.04, -.35], [-.68, .5, .9], [-.08, .52, .1], [.5, .48, -1], [1.02, .42, .4]];
-  return laid.flatMap(([x, y, t], i) => bean(Math.floor(n / laid.length) + (i < n % laid.length), x, y, .27, t));
-};
-
-const grounds = (n) => fill(n, () => {
-  const t = rnd() * TAU, r = Math.sqrt(-Math.log(1 - rnd() * .995)) * .52;
-  return [r * Math.cos(t) * 1.2, r * Math.sin(t) * .8 + .05, 0];
-});
-
-// A cup from the side, filled up to `level` (0 is the rim, 1 is the base).
-const wall = (y) => .6 * Math.sqrt(Math.max(0, 1 - ((y - .2) / .74) ** 2.6));
-const cup = (n, level) => {
-  const edge = Math.floor(n * .3), handle = Math.floor(n * .1);
-  return [
-    ...fill(edge, () => { const t = rnd() * Math.PI, y = .2 + .74 * Math.sin(t) ** .77; return [Math.cos(t) * .6 + (rnd() - .5) * .012, y, 0]; }),
-    ...fill(handle, () => { const t = -1.75 + rnd() * 3.4; return [.6 + .19 * Math.cos(t), .45 + .17 * Math.sin(t) + (rnd() - .5) * .014, 0]; }),
-    ...fill(n - edge - handle, () => { const y = .2 + .74 * rnd(), x = (rnd() * 2 - 1) * .6; return y > .2 + .74 * level && Math.abs(x) < wall(y) - .035 ? [x, y, 0] : null; })
-  ];
-};
-
-const espresso = (n) => {
-  const s = Math.floor(n * .16);
-  return [...cup(n - s, .52), ...fill(s, () => [(rnd() < .5 ? -.055 : .055) + (rnd() - .5) * .018, 0, 0, { from: rnd(), kind: 1 }])];
-};
-const milk = (n) => {
-  const s = Math.floor(n * .3), top = Math.floor(n * .16);
-  return [...cup(n - s - top, .42),
-    ...fill(top, () => { const y = .3 + rnd() * .2, x = (rnd() * 2 - 1) * .6; return Math.abs(x) < wall(y) - .035 && y > .34 + .05 * Math.sin(x * 9) ? [x, y, 1] : null; }),
-    ...fill(s, () => [(rnd() + rnd() - 1) * .055, 0, 1, { from: rnd(), kind: 2 }])];
-};
-
-// How far out a point sits in a nest of hearts: 1 is the outline of the largest.
-const heart = (x, y) => {
-  let a = .02, b = 4;
-  for (let i = 0; i < 16; i++) { const m = (a + b) / 2, u = x / m, v = -y / m; if ((u * u + v * v - 1) ** 3 - u * u * v ** 3 < 0) b = m; else a = m; }
-  return b;
-};
-const latte = (n) => {
-  const rim = Math.floor(n * .11), art = Math.floor(n * .5);
-  const inside = () => { const t = rnd() * TAU, r = Math.sqrt(rnd()) * .95, x = r * Math.cos(t), y = r * Math.sin(t); return [x, y, heart(x / .7, (y - .02) / .7)]; };
-  return [
-    ...fill(rim, () => { const t = rnd() * TAU, r = 1.03 + (rnd() - .5) * .014; return [r * Math.cos(t), r * Math.sin(t), 0]; }),
-    ...fill(art, () => { const [x, y, q] = inside(); return q < .6 || (q > .74 && q < .97) ? [x, y, 1] : null; }),
-    ...fill(n - rim - art, () => { const [x, y, q] = inside(); return q > 1.03 ? [x, y, 0] : null; })
-  ];
-};
-
-const stain = (n) => fill(n, () => {
-  const t = rnd() * TAU, drop = rnd() < .012;
-  if (!drop && rnd() > .55 + .45 * Math.sin(t + .7)) return null;
-  const r = drop ? 1.05 + rnd() * .3 : .86 + (rnd() + rnd() - 1) * .045 + .012 * Math.sin(t * 5);
-  return [r * Math.cos(t), r * Math.sin(t), 0];
-});
-
-// Pair the arrangements up left to right, so the dots drift rather than scramble.
-const SHAPES = [(n) => bean(n, 0, 0, .95, .55), beans, grounds, espresso, milk, latte, stain].map((make) => {
-  const d = make(COUNT);
-  while (d.length < COUNT) d.push([...d[Math.floor(rnd() * d.length)]]);
-  return d.map((p) => [p, p[0] + rnd() * .5]).sort((a, b) => a[1] - b[1]).map((p) => p[0]);
-});
-const OWN = Array.from({ length: COUNT }, (_, i) => ({ late: .4 * (1 - i / COUNT), wide: rnd() * 2 - 1, turn: rnd() * TAU, size: .75 + rnd() * .65 }));
-
-// Where a dot is right now, following its pour if it belongs to one.
-const spot = (d, time) => {
-  if (!d[3]) return d;
-  const k = (d[3].from + time * (d[3].kind === 1 ? .55 : .3)) % 1;
-  if (d[3].kind === 1) return [d[0] * (1 - .35 * k), -1.02 + 1.6 * k];
-  const q = 1 - k;   // milk: a curve in from the upper right
-  return [q * q * 1.25 + 2 * q * k * .12 + d[0] * (1 - .45 * k), q * q * -.98 + 2 * q * k * -.92 + k * k * .36 + d[0] * q];
-};
-
-let W, H;
-const size = () => {
-  const d = Math.min(devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight;
-  canvas.width = W * d; canvas.height = H * d;
-  ctx.setTransform(d, 0, 0, d, 0, 0);
-};
-
-const ease = (t) => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-
-function draw(now) {
-  if (goal !== null) {
-    pos += (goal - pos) * .11;
-    if (Math.abs(goal - pos) < .5) { pos = goal; if (!settle) goal = null; }
-    strip.scrollLeft = pos;
-  }
-  const time = still ? 0 : now / 1000, small = W < 760;
-  const p = clamp(place(), 0, LAST), k = Math.min(LAST - 1, Math.floor(p)), f = clamp((p - k - .12) / .76, 0, 1);
-  const R = small ? Math.min(W * .36, H * .25) : Math.min(H * .32, W * .22);
-  const cx = small ? W * .5 : W * .6, cy = small ? H * .38 : H * .43;
-  const from = SHAPES[k], to = SHAPES[k + 1], unit = small ? 1.05 : clamp(R / 250, 1, 1.5);
-
-  const ink = new Path2D(), blue = new Path2D();
-  for (let i = 0; i < COUNT; i++) {
-    const o = OWN[i], e = ease(clamp(f * 1.4 - o.late, 0, 1)), a = spot(from[i], time), b = spot(to[i], time);
-    const loose = Math.sin(Math.PI * e);
-    let x = cx + (a[0] + (b[0] - a[0]) * e) * R + loose * o.wide * W * .3;
-    let y = cy + (a[1] + (b[1] - a[1]) * e) * R * (1 - .45 * loose);
-    if (!still) { x += Math.sin(time * .9 + o.turn) * .9; y += Math.cos(time * .8 + o.turn * 2) * .9; }
-    const s = o.size * unit, into = (e < .5 ? from[i][2] : to[i][2]) ? blue : ink;
-    into.moveTo(x + s, y);
-    into.arc(x, y, s, 0, TAU);
-  }
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = INK; ctx.fill(ink);
-  ctx.fillStyle = MILK; ctx.fill(blue);
-  requestAnimationFrame(draw);
-}
-
-strip.addEventListener("scroll", mark, { passive: true });
-addEventListener("resize", () => { size(); go(here, true); });
-size();
-go(indexOf(location.hash), true);
-mark();
-requestAnimationFrame(draw);
-</script>
 </body>
 </html>
