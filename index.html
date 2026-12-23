@@ -53,18 +53,18 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; }
 .screen img { display: block; }
 .wall { width: 100%; height: 100%; object-fit: cover; }
 .ask { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 20px 7vh; font-family: Newsreader, Georgia, serif; font-size: 5.4vw; line-height: 1.1; letter-spacing: -.02em; text-align: center; text-wrap: balance; }
-/* three screens tall and white, so there is room between the pieces; it stops at its foot while the newspaper slides over.
+/* two screens tall and white: the pieces spread across the width at different heights; it stops at its foot while the newspaper slides over.
    Each piece sits off the line: its own size, height and side. Heights are in vh, counted from the top of the page */
-.pieces { height: 300vh; top: -200vh; }
+.pieces { height: 200vh; top: -100vh; }
 .pieces img { position: absolute; height: auto; }
-.mug { top: 17vh; right: 27%; width: min(12.5vw, 24vh); }
-.mural { bottom: 209vh; left: 13%; width: min(27vw, 46vh); }
-.table { bottom: 213vh; right: 6%; width: min(27vw, 52vh); }
-.camera { top: 116vh; left: 7%; width: min(21vw, 40vh); }
-.cat { top: 122vh; right: 13%; width: min(29vw, 49vh); }
-.stamp { bottom: 113vh; left: 30%; width: min(12.5vw, 24vh); }
-.mind { top: 224vh; left: 13%; width: min(24vw, 43vh); }
-.light { bottom: 0; right: 14%; width: min(20.5vw, 28vh); }
+.mural { top: 23vh; left: 7%; width: min(22vw, 38vh); }
+.mug { top: 15vh; left: 41%; width: min(11vw, 20vh); }
+.camera { top: 65vh; left: 43%; width: min(17vw, 31vh); }
+.table { top: 37vh; right: 6%; width: min(24vw, 44vh); }
+.cat { top: 109vh; left: 23%; width: min(24vw, 42vh); }
+.stamp { top: 157vh; left: 8%; width: min(11vw, 20vh); }
+.light { bottom: 0; left: 56%; width: min(16vw, 25vh); }
+.mind { top: 112vh; right: 7%; width: min(17vw, 31vh); }
 main:has(.view:target) .home { position: absolute; inset: 0 0 auto; height: 100vh; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 
 /* home is the top bar and the pieces; each link shows one view: the old one fades out, then the new one fades in */
@@ -91,14 +91,15 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .words { right: 12px; width: 68%; }
   .upper { left: 20px; right: auto; }
   .ask { font-size: 13vw; }
-  .mug { top: 14vh; right: 9%; width: min(34vw, 17vh); }
-  .mural { top: 28vh; bottom: auto; left: 7%; width: min(58vw, 29vh); }
-  .table { top: 79vh; bottom: auto; right: 6%; width: min(62vw, 31vh); }
-  .camera { top: 111vh; left: 7%; width: min(56vw, 27vh); }
-  .cat { top: 141vh; right: 7%; width: min(62vw, 30vh); }
-  .stamp { top: 188vh; bottom: auto; left: 11%; width: min(33vw, 16vh); }
-  .mind { top: 215vh; left: auto; right: 8%; width: min(46vw, 22vh); }
-  .light { left: 7%; right: auto; width: min(39vw, 18vh); }
+  .pieces { height: 205vh; top: -105vh; }
+  .mug { top: 13vh; left: auto; right: 8%; width: min(28vw, 14vh); }
+  .mural { top: 20vh; left: 6%; width: min(50vw, 25vh); }
+  .table { top: 62vh; right: 5%; width: min(56vw, 28vh); }
+  .camera { top: 81vh; left: 7%; width: min(48vw, 24vh); }
+  .stamp { top: 94vh; right: 8%; left: auto; width: min(27vw, 13vh); }
+  .cat { top: 111vh; left: 8%; width: min(54vw, 27vh); }
+  .mind { top: 145vh; right: 7%; width: min(40vw, 20vh); }
+  .light { left: 10%; width: min(35vw, 17vh); }
   .cafe-page .upper { top: 84px; left: 20px; }
   .cafe-page:target:has(.photos) { height: auto; padding: 176px 20px 20px; }
   .photos { position: static; grid-template-columns: 1fr; gap: 20px; }
@@ -106,14 +107,15 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .photos ~ .words:not(.upper) { position: static; width: auto; margin: 40px 0 0 28%; }
 }
 @media (min-width: 761px) and (orientation: portrait) {
-  .mug { top: 14vh; right: 9%; width: min(34vw, 17vh); }
-  .mural { top: 28vh; bottom: auto; left: 7%; width: min(58vw, 29vh); }
-  .table { top: 79vh; bottom: auto; right: 6%; width: min(62vw, 31vh); }
-  .camera { top: 111vh; left: 7%; width: min(56vw, 27vh); }
-  .cat { top: 141vh; right: 7%; width: min(62vw, 30vh); }
-  .stamp { top: 188vh; bottom: auto; left: 11%; width: min(33vw, 16vh); }
-  .mind { top: 215vh; left: auto; right: 8%; width: min(46vw, 22vh); }
-  .light { left: 7%; right: auto; width: min(39vw, 18vh); }
+  .pieces { height: 205vh; top: -105vh; }
+  .mug { top: 13vh; left: auto; right: 8%; width: min(28vw, 14vh); }
+  .mural { top: 20vh; left: 6%; width: min(50vw, 25vh); }
+  .table { top: 62vh; right: 5%; width: min(56vw, 28vh); }
+  .camera { top: 81vh; left: 7%; width: min(48vw, 24vh); }
+  .stamp { top: 94vh; right: 8%; left: auto; width: min(27vw, 13vh); }
+  .cat { top: 111vh; left: 8%; width: min(54vw, 27vh); }
+  .mind { top: 145vh; right: 7%; width: min(40vw, 20vh); }
+  .light { left: 10%; width: min(35vw, 17vh); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
