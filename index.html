@@ -57,14 +57,14 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; }
    Each piece sits off the line: its own size, height and side. Heights are in vh, counted from the top of the page */
 .pieces { height: 300vh; top: -200vh; }
 .pieces img { position: absolute; height: auto; }
-.mural { top: 22vh; left: 9%; width: min(23vw, 38vh); }
-.mug { top: 18vh; right: 31%; width: min(10vw, 18vh); }
-.table { top: 73vh; right: 7%; width: min(23vw, 42vh); }
-.camera { top: 116vh; left: 21%; width: min(17vw, 31vh); }
-.cat { top: 132vh; right: 11%; width: min(25vw, 44vh); }
-.mind { top: 194vh; left: 9%; width: min(17vw, 30vh); }
-.stamp { top: 257vh; left: 35%; width: min(11vw, 20vh); }
-.light { bottom: 0; right: 14%; width: min(17vw, 26vh); }
+.mug { top: 17vh; right: 27%; width: min(12.5vw, 24vh); }
+.mural { bottom: 209vh; left: 13%; width: min(27vw, 46vh); }
+.table { bottom: 213vh; right: 6%; width: min(27vw, 52vh); }
+.camera { top: 116vh; left: 7%; width: min(21vw, 40vh); }
+.cat { top: 122vh; right: 13%; width: min(29vw, 49vh); }
+.stamp { bottom: 113vh; left: 30%; width: min(12.5vw, 24vh); }
+.mind { top: 224vh; left: 13%; width: min(24vw, 43vh); }
+.light { bottom: 0; right: 14%; width: min(20.5vw, 28vh); }
 main:has(.view:target) .home { position: absolute; inset: 0 0 auto; height: 100vh; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 
 /* home is the top bar and the pieces; each link shows one view: the old one fades out, then the new one fades in */
@@ -91,14 +91,14 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .words { right: 12px; width: 68%; }
   .upper { left: 20px; right: auto; }
   .ask { font-size: 13vw; }
-  .mug { top: 15vh; right: 9%; width: min(29vw, 14vh); }
-  .mural { top: 31vh; left: 7%; width: min(50vw, 25vh); }
-  .table { top: 81vh; right: 7%; width: min(54vw, 27vh); }
-  .camera { top: 108vh; left: 7%; width: min(46vw, 23vh); }
-  .cat { top: 137vh; right: 7%; width: min(58vw, 28vh); }
-  .mind { top: 182vh; left: 7%; width: min(40vw, 20vh); }
-  .stamp { top: 219vh; right: 11%; left: auto; width: min(29vw, 14vh); }
-  .light { left: 14%; right: auto; width: min(36vw, 17vh); }
+  .mug { top: 14vh; right: 9%; width: min(34vw, 17vh); }
+  .mural { top: 28vh; bottom: auto; left: 7%; width: min(58vw, 29vh); }
+  .table { top: 79vh; bottom: auto; right: 6%; width: min(62vw, 31vh); }
+  .camera { top: 111vh; left: 7%; width: min(56vw, 27vh); }
+  .cat { top: 141vh; right: 7%; width: min(62vw, 30vh); }
+  .stamp { top: 188vh; bottom: auto; left: 11%; width: min(33vw, 16vh); }
+  .mind { top: 215vh; left: auto; right: 8%; width: min(46vw, 22vh); }
+  .light { left: 7%; right: auto; width: min(39vw, 18vh); }
   .cafe-page .upper { top: 84px; left: 20px; }
   .cafe-page:target:has(.photos) { height: auto; padding: 176px 20px 20px; }
   .photos { position: static; grid-template-columns: 1fr; gap: 20px; }
@@ -106,14 +106,14 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .photos ~ .words:not(.upper) { position: static; width: auto; margin: 40px 0 0 28%; }
 }
 @media (min-width: 761px) and (orientation: portrait) {
-  .mug { top: 15vh; right: 9%; width: min(29vw, 14vh); }
-  .mural { top: 31vh; left: 7%; width: min(50vw, 25vh); }
-  .table { top: 81vh; right: 7%; width: min(54vw, 27vh); }
-  .camera { top: 108vh; left: 7%; width: min(46vw, 23vh); }
-  .cat { top: 137vh; right: 7%; width: min(58vw, 28vh); }
-  .mind { top: 182vh; left: 7%; width: min(40vw, 20vh); }
-  .stamp { top: 219vh; right: 11%; left: auto; width: min(29vw, 14vh); }
-  .light { left: 14%; right: auto; width: min(36vw, 17vh); }
+  .mug { top: 14vh; right: 9%; width: min(34vw, 17vh); }
+  .mural { top: 28vh; bottom: auto; left: 7%; width: min(58vw, 29vh); }
+  .table { top: 79vh; bottom: auto; right: 6%; width: min(62vw, 31vh); }
+  .camera { top: 111vh; left: 7%; width: min(56vw, 27vh); }
+  .cat { top: 141vh; right: 7%; width: min(62vw, 30vh); }
+  .stamp { top: 188vh; bottom: auto; left: 11%; width: min(33vw, 16vh); }
+  .mind { top: 215vh; left: auto; right: 8%; width: min(46vw, 22vh); }
+  .light { left: 7%; right: auto; width: min(39vw, 18vh); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
