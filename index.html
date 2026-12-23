@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flaneur</title>
-<meta name="description" content="Wandering cities with no errand, one coffee at a time.">
+<meta name="description" content="A curated guide to local cafés in Boston, Sacramento, New York, San Francisco and Mexico City, for wandering with no errand.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap">
 <style>
 /* Flaneur: a page from a book. One serif at one size, an indented opening line, photographs, white space.
-   Two views, About and Cafés; the one you're on goes grey in the menu. */
+   Two views, Cafés (home) and About; the one you're on goes grey in the menu. */
 :root {
   --paper: #FFFFFF;
   --ink: #111111;
   --muted: #757575;
-  --blank: #F1F2F2;
   --pad: clamp(16px, 2vw, 28px);
   color-scheme: light;
 }
@@ -38,10 +37,9 @@ main { max-width: calc(600px + 2 * var(--pad)); margin: 0 auto; padding: clamp(7
 main p { text-wrap: pretty; }
 .opening { text-indent: 26%; }
 figure { margin: 72px 0; }
-figure img { display: block; width: 100%; height: auto; }
-.portrait { width: 46%; aspect-ratio: 4 / 5; margin-inline: auto; background: var(--blank); color: var(--muted); display: grid; place-items: center; }
+figure img { display: block; width: 100%; height: auto; clip-path: inset(0 3px 0 0); /* trims a dark line on the street photo's edge */ }
 
-.cafes { list-style: none; }
+.cafes { list-style: none; margin: 72px 0; }
 .cafes li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; padding: 7px 0; }
 .cafes a:hover { color: var(--muted); }
 .cafes .hood { display: block; color: var(--muted); }
@@ -50,24 +48,23 @@ figure img { display: block; width: 100%; height: auto; }
 <body>
 
 <header>
-  <h1><a href="#about">Flaneur</a></h1>
+  <h1><a href="#cafes">Flaneur</a></h1>
   <nav aria-label="Main">
-    <a href="#about" data-view="about">About</a>
     <a href="#cafes" data-view="cafes">Cafés</a>
+    <a href="#about" data-view="about">About</a>
   </nav>
 </header>
 
 <main>
-  <section id="view-about" aria-label="About">
-    <p class="opening">A flaneur is someone who wanders a city with no errand, just to watch it. Coffee is how I do exactly that.</p>
-    <!-- Waiting on Jason: a portrait -->
-    <figure class="portrait">Your portrait</figure>
-    <p>It started with a love of coffee. But I also feel you can capture the essence of a place from the coffee they serve, and the elements of the café.</p>
+  <section id="view-cafes" aria-label="Cafés">
+    <p class="opening">A curated guide to local cafés, for becoming a flaneur: someone who wanders a city with no errand, just to watch it. For me, the best way to do that has been visiting cafés.</p>
+    <ul class="cafes" id="cafes-list"></ul>
     <figure><img src="img/nyc-arcane.webp" alt="Inside Arcane Estate Coffee in New York: dark wood walls, low lamps and red stools" width="1360" height="1020"></figure>
   </section>
 
-  <section id="view-cafes" aria-label="Cafés" hidden>
-    <ul class="cafes" id="cafes-list"></ul>
+  <section id="view-about" aria-label="About" hidden>
+    <p class="opening">It started with a love of coffee. But I also feel you can capture the essence of a place from the coffee they serve, and the elements of the café.</p>
+    <figure><img src="img/nyc-street.webp" alt="An ivy-covered brick building on a New York street corner" width="694" height="1200"></figure>
   </section>
 </main>
 
@@ -89,16 +86,15 @@ document.getElementById("cafes-list").innerHTML = CITIES.map((c) => `<li>
   <a href="${mapsUrl(c)}" target="_blank" rel="noopener">${esc(c.shop.name)}<span class="hood">${esc(c.shop.hood)}</span><span class="sr-only"> (opens Google Maps in a new tab)</span></a>
 </li>`).join("");
 
-// Older links to a single city (#boston, #nyc...) open the café list.
+// Everything but #about, including older links to a single city (#boston, #nyc...), opens the guide.
 function render() {
-  const hash = location.hash.slice(1);
-  const view = hash === "cafes" || CITIES.some((c) => c.id === hash) ? "cafes" : "about";
+  const view = location.hash === "#about" ? "about" : "cafes";
   for (const v of ["about", "cafes"]) document.getElementById("view-" + v).hidden = v !== view;
   for (const a of document.querySelectorAll("nav a")) {
     if (a.dataset.view === view) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
-  document.title = view === "cafes" ? "Cafés · Flaneur" : "Flaneur";
+  document.title = view === "about" ? "About · Flaneur" : "Flaneur";
   window.scrollTo(0, 0);
 }
 
