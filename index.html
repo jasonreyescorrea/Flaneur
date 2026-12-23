@@ -44,13 +44,15 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; }
 
 .upper { left: var(--third); right: auto; top: 40%; bottom: auto; transform: translateY(-50%); }
 
-/* home: the mug on the left, the newspaper on the right, fading away when a link opens a view */
-.mug, .newspaper { position: absolute; top: 52%; height: auto; transform: translate(-50%, -50%); transition: opacity .9s ease .35s; }
-.mug { left: 30%; width: min(29vw, 56vh); }
-.newspaper { left: 70%; width: min(27vw, 49vh); }
-main:has(.view:target) :is(.mug, .newspaper) { opacity: 0; transition: opacity .4s ease; }
+/* home: three cut-outs in one row, evenly spaced, fading away when a link opens a view */
+.pieces { position: absolute; inset: 60px 0 40px; display: flex; justify-content: space-evenly; align-items: center; transition: opacity .9s ease .35s; }
+.pieces img { display: block; height: auto; }
+.mug { width: min(18vw, 40vh); }
+.newspaper { width: min(18vw, 40vh); }
+.table { width: min(30vw, 66vh); }
+main:has(.view:target) .pieces { opacity: 0; transition: opacity .4s ease; }
 
-/* home is the top bar and the mug; each link shows one view: the old one fades out, then the new one fades in */
+/* home is the top bar and the pieces; each link shows one view: the old one fades out, then the new one fades in */
 .view { position: absolute; inset: 0 0 auto; height: 100vh; height: 100dvh; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 .view:target { opacity: 1; visibility: visible; transition: opacity .9s ease .35s, visibility 0s .35s; }
 body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#info"], body:has(#recommend:target) nav [href="#recommend"] { color: var(--muted); }
@@ -73,8 +75,10 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   nav { font-size: 14px; }
   .words { right: 12px; width: 68%; }
   .upper { left: 20px; right: auto; }
-  .mug { top: 27%; left: 50%; width: min(58vw, 30vh); }
-  .newspaper { top: 69%; left: 50%; width: min(58vw, 36vh); }
+  .pieces { inset: 84px 0 12px; flex-direction: column; }
+  .mug { width: min(46vw, 24vh); }
+  .newspaper { width: min(46vw, 22vh); }
+  .table { width: min(76vw, 38vh); }
   .cafe-page .upper { top: 84px; left: 20px; }
   .cafe-page:target:has(.photos) { height: auto; padding: 176px 20px 20px; }
   .photos { position: static; grid-template-columns: 1fr; gap: 20px; }
@@ -94,9 +98,12 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
 </header>
 
 <main>
-  <!-- photo: Elianna Gill on Unsplash, mug cut out of its background -->
-  <img class="mug" src="img/mug.webp" width="1100" height="883" alt="A black mug of coffee seen from above">
-  <img class="newspaper" src="img/newspaper.webp" width="1200" height="1714" alt="Torn strips of old newspaper printed with the words espresso, cortado, americano, pour over and flaneur">
+  <!-- photos on Unsplash, cut out of their backgrounds: mug by Elianna Gill, table scene by Muhammad Thoha Ma'ruf -->
+  <div class="pieces">
+    <img class="mug" src="img/mug.webp" width="1100" height="883" alt="A black mug of coffee seen from above">
+    <img class="newspaper" src="img/newspaper.webp" width="1200" height="1714" alt="Torn strips of old newspaper printed with the words espresso, cortado, americano, pour over and flaneur">
+    <img class="table" src="img/table.webp" width="1400" height="624" alt="A cigarette pack, a lighter, an ashtray with a cigarette, and a glass mug of black coffee">
+  </div>
 
   <section class="view" id="info">
     <div class="words upper">
