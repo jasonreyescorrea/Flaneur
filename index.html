@@ -57,14 +57,14 @@ main { position: relative; min-height: 100vh; min-height: 100dvh; }
    Each piece sits off the line: its own size, height and side. Heights are in vh, counted from the top of the page */
 .pieces { height: 200vh; top: -100vh; }
 .pieces img { position: absolute; height: auto; }
-.mural { top: 23vh; left: 7%; width: min(22vw, 38vh); }
-.mug { top: 15vh; left: 41%; width: min(11vw, 20vh); }
-.camera { top: 65vh; left: 43%; width: min(17vw, 31vh); }
-.table { top: 37vh; right: 6%; width: min(24vw, 44vh); }
-.cat { top: 109vh; left: 23%; width: min(24vw, 42vh); }
-.stamp { top: 157vh; left: 8%; width: min(11vw, 20vh); }
-.light { bottom: 0; left: 56%; width: min(16vw, 25vh); }
-.mind { top: 112vh; right: 7%; width: min(17vw, 31vh); }
+.table { top: 17vh; left: 6%; width: min(23vw, 43vh); }
+.mural { top: 24vh; left: 38%; width: min(25vw, 42vh); }
+.cat { top: 13vh; right: 8%; width: min(20vw, 36vh); }
+.mug { top: 72vh; right: 16%; width: min(12vw, 22vh); }
+.camera { top: 111vh; left: 6%; width: min(21vw, 40vh); }
+.light { bottom: 0; left: 40%; width: min(20.5vw, 30vh); }
+.mind { top: 104vh; right: 8%; width: min(21vw, 38vh); }
+.stamp { bottom: 11vh; left: 21%; width: min(13vw, 25vh); }
 main:has(.view:target) .home { position: absolute; inset: 0 0 auto; height: 100vh; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 
 /* home is the top bar and the pieces; each link shows one view: the old one fades out, then the new one fades in */
@@ -94,10 +94,10 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .pieces { height: 205vh; top: -105vh; }
   .mug { top: 13vh; left: auto; right: 8%; width: min(28vw, 14vh); }
   .mural { top: 20vh; left: 6%; width: min(50vw, 25vh); }
-  .table { top: 62vh; right: 5%; width: min(56vw, 28vh); }
+  .table { top: 62vh; left: auto; right: 5%; width: min(56vw, 28vh); }
   .camera { top: 81vh; left: 7%; width: min(48vw, 24vh); }
-  .stamp { top: 94vh; right: 8%; left: auto; width: min(27vw, 13vh); }
-  .cat { top: 111vh; left: 8%; width: min(54vw, 27vh); }
+  .stamp { top: 94vh; bottom: auto; right: 8%; left: auto; width: min(27vw, 13vh); }
+  .cat { top: 111vh; right: auto; left: 8%; width: min(54vw, 27vh); }
   .mind { top: 145vh; right: 7%; width: min(40vw, 20vh); }
   .light { left: 10%; width: min(35vw, 17vh); }
   .cafe-page .upper { top: 84px; left: 20px; }
@@ -110,10 +110,10 @@ body:has(#cafes:target) nav [href="#cafes"], body:has(#info:target) nav [href="#
   .pieces { height: 205vh; top: -105vh; }
   .mug { top: 13vh; left: auto; right: 8%; width: min(28vw, 14vh); }
   .mural { top: 20vh; left: 6%; width: min(50vw, 25vh); }
-  .table { top: 62vh; right: 5%; width: min(56vw, 28vh); }
+  .table { top: 62vh; left: auto; right: 5%; width: min(56vw, 28vh); }
   .camera { top: 81vh; left: 7%; width: min(48vw, 24vh); }
-  .stamp { top: 94vh; right: 8%; left: auto; width: min(27vw, 13vh); }
-  .cat { top: 111vh; left: 8%; width: min(54vw, 27vh); }
+  .stamp { top: 94vh; bottom: auto; right: 8%; left: auto; width: min(27vw, 13vh); }
+  .cat { top: 111vh; right: auto; left: 8%; width: min(54vw, 27vh); }
   .mind { top: 145vh; right: 7%; width: min(40vw, 20vh); }
   .light { left: 10%; width: min(35vw, 17vh); }
 }
