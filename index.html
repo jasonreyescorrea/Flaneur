@@ -394,13 +394,41 @@ const night = (start, done) => {
     view.querySelectorAll('p').forEach((el, i) => rise(el, 'line', 420 + i * 120));
   };
 
+  /* the walk starts over: a while after the last line, the homepage fades out and comes back at its top.
+     Only for someone still sitting at the end; scrolling away or opening another page keeps them where they are */
+  const home = document.querySelector('.home');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const ended = () => !document.hidden && !document.querySelector('.view:target') && scrollY + innerHeight * 1.1 >= document.documentElement.scrollHeight;
+  let waiting = 0;
+  const restart = async () => {
+    const mine = ++waiting;
+    let left = false;
+    const watch = () => { if (!ended()) left = true; };
+    addEventListener('scroll', watch, { passive: true });
+    addEventListener('hashchange', watch);
+    await wait(4000);
+    if (!left && ended() && mine === waiting) {
+      const fade = home.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease', fill: 'forwards' });
+      await fade.finished;
+      if (!left && ended()) {
+        scrollTo({ top: 0, behavior: 'instant' });
+        name.style.visibility = 'hidden';
+        rise(name, 'letter', 300);
+      }
+      fade.cancel();
+      home.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, easing: 'ease' });
+    }
+    removeEventListener('scroll', watch);
+    removeEventListener('hashchange', watch);
+  };
+
   const name = document.querySelector('h1 a'), ask = document.querySelector('.ask span');
   name.style.visibility = ask.style.visibility = 'hidden';
   Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => {
     rise(name, 'letter');
     open();
     addEventListener('hashchange', open);
-    night(() => ask.style.visibility = 'hidden', () => rise(ask, 'letter'));
+    night(() => ask.style.visibility = 'hidden', () => rise(ask, 'letter').then(restart));
   });
 })();
 
